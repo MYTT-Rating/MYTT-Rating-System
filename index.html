@@ -1503,7 +1503,7 @@ html body #home #viewPlayersCta > span{
   <section id="singles" class="board-section mobile-nav-page" data-mobile-page="singles">
     <div class="section-head"><div><p class="kicker">Singles</p><h2>Singles Leaderboard</h2></div><span id="singlesStatus" class="status">Loading...</span></div>
     <div class="leaderboard-view-switch" role="tablist" aria-label="Singles ranking view">
-      <button type="button" class="leaderboard-view-button" role="tab" aria-selected="false" data-leaderboard-mode="region" data-leaderboard-type="singles">REGION RANKING</button>
+      <button type="button" class="leaderboard-view-button active" role="tab" aria-selected="true" data-leaderboard-mode="region" data-leaderboard-type="singles">REGION RANKING</button>
       <button type="button" class="leaderboard-view-button" role="tab" aria-selected="false" data-leaderboard-mode="club" data-leaderboard-type="singles">CLUB RANKING</button>
     </div>
     <div id="singlesRegionToolbar" class="leaderboard-region-toolbar is-hidden">
@@ -1524,7 +1524,7 @@ html body #home #viewPlayersCta > span{
         <option value="Australia">Australia</option>
       </select>
     </div>
-    <div class="board-card" style="display:none">
+    <div class="board-card">
       <div class="table-scroll"><table>
         <thead id="singlesHead"><tr><th>Rank</th><th>Player</th><th>Tier</th><th>Rating</th><th>W-L</th><th>Win %</th><th>Peak</th></tr></thead>
         <tbody id="singlesBody"><tr><td colspan="7" class="loading">Loading singles leaderboard...</td></tr></tbody>
@@ -1536,7 +1536,7 @@ html body #home #viewPlayersCta > span{
   <section id="doubles" class="board-section mobile-nav-page" data-mobile-page="doubles">
     <div class="section-head"><div><p class="kicker">Doubles</p><h2>Doubles Leaderboard</h2></div><span id="doublesStatus" class="status">Loading...</span></div>
     <div class="leaderboard-view-switch" role="tablist" aria-label="Doubles ranking view">
-      <button type="button" class="leaderboard-view-button" role="tab" aria-selected="false" data-leaderboard-mode="region" data-leaderboard-type="doubles">REGION RANKING</button>
+      <button type="button" class="leaderboard-view-button active" role="tab" aria-selected="true" data-leaderboard-mode="region" data-leaderboard-type="doubles">REGION RANKING</button>
       <button type="button" class="leaderboard-view-button" role="tab" aria-selected="false" data-leaderboard-mode="club" data-leaderboard-type="doubles">CLUB RANKING</button>
     </div>
     <div id="doublesRegionToolbar" class="leaderboard-region-toolbar is-hidden">
@@ -1557,7 +1557,7 @@ html body #home #viewPlayersCta > span{
         <option value="Australia">Australia</option>
       </select>
     </div>
-    <div class="board-card" style="display:none">
+    <div class="board-card">
       <div class="table-scroll"><table>
         <thead id="doublesHead"><tr><th>Rank</th><th>Team</th><th>Tier</th><th>Rating</th><th>W-L</th><th>Win %</th><th>Peak</th></tr></thead>
         <tbody id="doublesBody"><tr><td colspan="7" class="loading">Loading doubles leaderboard...</td></tr></tbody>
@@ -2914,7 +2914,7 @@ window.MYTT = {
 };
 </script>
 <script src="data-resilience-v1.js?v=20260829-mobile-stability-v1"></script>
-<script defer src="app.js?v=club-ranking-v5-mode-first"></script>
+<script defer src="app.js?v=club-ranking-v6-filter-on-click-only"></script>
   <script defer src="event-players-v1.js?v=20260829-event-players-v1"></script>
 <script defer src="rank-system-v27.js?v=20261018-rank-unified-v1"></script>
 <script defer src="marketplace-core-v23.js?v=20260824-mobile-perf-v1"></script>

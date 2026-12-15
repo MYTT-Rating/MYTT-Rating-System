@@ -108,3 +108,8 @@
 html body :is(#singles,#doubles) .leaderboard-region-toolbar.is-hidden{
   display:none !important;
 }
+
+/* Only the Region/Club filter row is hidden initially; leaderboard tables stay visible. */
+html body :is(#singles,#doubles) .leaderboard-region-toolbar.is-hidden{
+  display:none !important;
+}

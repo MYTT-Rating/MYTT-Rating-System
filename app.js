@@ -213,10 +213,11 @@ const leaderboardVisibleCount={
   singles:LEADERBOARD_INITIAL_COUNT,
   doubles:LEADERBOARD_INITIAL_COUNT
 };
-const leaderboardView={singles:"",doubles:""};
+const leaderboardView={singles:"region",doubles:"region"};
+const leaderboardFilterVisible={singles:false,doubles:false};
 const leaderboardFilterState={
-  singles:{region:"All Malaysia",club:""},
-  doubles:{region:"All Malaysia",club:""}
+  singles:{region:"All Malaysia",club:"all"},
+  doubles:{region:"All Malaysia",club:"all"}
 };
 
 // MYTT Phase 1 region ranking. Klang Valley intentionally combines
@@ -351,7 +352,7 @@ function escapeClubHTML(value){
   return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function updateLeaderboardViewUI(type){
-  const mode=leaderboardView[type]||"";
+  const mode=leaderboardView[type]||"region";
   document.querySelectorAll(`[data-leaderboard-type="${type}"]`).forEach(button=>{
     const active=button.dataset.leaderboardMode===mode;
     button.classList.toggle("active",active);
@@ -359,20 +360,8 @@ function updateLeaderboardViewUI(type){
   });
 
   const toolbar=document.getElementById(type+"RegionToolbar");
-  const body=document.getElementById(leaderboardBodyId(type));
-  const boardCard=body?.closest(".board-card");
-  const controls=document.getElementById(leaderboardControlsId(type));
-
-  // On first entry, show only the Region Ranking / Club Ranking buttons.
-  if(!mode){
-    if(toolbar)toolbar.classList.add("is-hidden");
-    if(boardCard)boardCard.style.display="none";
-    if(body)body.innerHTML="";
-    if(controls)controls.innerHTML="";
-    return;
-  }
-
   if(!toolbar)return;
+
   const label=toolbar.querySelector("label");
   const select=toolbar.querySelector("select");
   if(!select)return;
@@ -381,26 +370,29 @@ function updateLeaderboardViewUI(type){
     select.dataset.regionOptions=select.innerHTML;
   }
 
-  toolbar.classList.remove("is-hidden");
+  // Keep the leaderboard visible. Only reveal its filter after a mode button is tapped.
+  toolbar.classList.toggle("is-hidden",!leaderboardFilterVisible[type]);
+
   if(mode==="club"){
     if(label)label.textContent="CLUB";
     const options=[
-      {value:"",label:"Select a Club",disabled:true},
       {value:"all",label:"All Clubs"},
       ...MYTT_CLUB_OPTIONS.map(name=>({value:name,label:displayClubName(name)}))
     ];
     select.innerHTML=options.map(option=>
-      `<option value="${escapeClubHTML(option.value)}"${option.disabled?" disabled selected":""}>${escapeClubHTML(option.label)}</option>`
+      `<option value="${escapeClubHTML(option.value)}">${escapeClubHTML(option.label)}</option>`
     ).join("");
     select.setAttribute("aria-label",`Filter ${type} club ranking by club`);
     select.dataset.pickerMode="club";
-    select.value=leaderboardClub(type);
+    select.value=leaderboardClub(type)||"all";
+    if(!select.value)select.value="all";
+    leaderboardFilterState[type].club=select.value;
   }else{
     if(label)label.textContent=type==="doubles"?"TEAM REGION":"REGION";
     select.innerHTML=select.dataset.regionOptions;
     select.setAttribute("aria-label",`Filter ${type} ranking by region`);
     select.dataset.pickerMode="region";
-    select.value=leaderboardRegion(type);
+    select.value=leaderboardRegion(type)||"All Malaysia";
   }
 
   select.dispatchEvent(new Event("mytt:refresh-picker-options"));
@@ -412,32 +404,9 @@ function renderClubLeaderboardRows(type){
   const boardCard=body?.closest(".board-card");
   if(!body)return;
 
-  const selectedClub=leaderboardClub(type);
-  body.innerHTML="";
-  if(head)head.innerHTML="";
-
-  // Keep the ranking area completely hidden until the visitor selects a club filter.
-  if(!selectedClub){
-    if(boardCard)boardCard.style.display="none";
-    if(controls)controls.innerHTML="";
-    updateLeaderboardViewUI(type);
-    return;
-  }
-
   if(boardCard)boardCard.style.display="";
-  const clubs=getClubRankingItems(type);
-
-  if(!clubs.length){
-    if(controls){
-      const minimum=type==="doubles"?"5 eligible teams":"5 approved rated players";
-      const message=selectedClub==="all"
-        ?"Club rankings will appear when a club meets the minimum requirement."
-        :`Ranking will appear when this club has at least ${minimum}.`;
-      controls.innerHTML=`<div class="leaderboard-showing">${message}</div>`;
-    }
-    updateLeaderboardViewUI(type);
-    return;
-  }
+  const selectedClub=leaderboardClub(type)||"all";
+  body.innerHTML="";
 
   if(head){
     head.innerHTML=type==="doubles"
@@ -445,7 +414,29 @@ function renderClubLeaderboardRows(type){
       :`<tr><th>Rank</th><th>Club</th><th>Rated Players</th><th>Top 5 Avg Rating</th></tr>`;
   }
 
-  clubs.forEach(item=>{
+  const clubs=getClubRankingItems(type);
+  if(!clubs.length){
+    if(controls){
+      controls.innerHTML=`<div class="leaderboard-showing">No qualified club rankings yet. A minimum of 5 ${type==="doubles"?"eligible teams":"approved rated players"} is required per club.</div>`;
+    }
+    updateLeaderboardViewUI(type);
+    return;
+  }
+
+  const visibleClubs=selectedClub==="all"
+    ?clubs
+    :clubs.filter(item=>item.name===selectedClub);
+
+  if(!visibleClubs.length){
+    const selectedName=displayClubName(selectedClub);
+    if(controls){
+      controls.innerHTML=`<div class="leaderboard-showing">${escapeClubHTML(selectedName)} has no qualified ranking yet.</div>`;
+    }
+    updateLeaderboardViewUI(type);
+    return;
+  }
+
+  visibleClubs.forEach(item=>{
     const tr=document.createElement("tr");
     const countLabel=type==="doubles"?`${item.count} teams`:`${item.count} players`;
     tr.innerHTML=`<td>#${item.rank}</td><td class="name"><strong>${escapeClubHTML(displayClubName(item.name))}</strong></td><td>${countLabel}<small class="club-ranking-subtext">Top 5 used</small></td><td class="rating">${Math.round(item.average).toLocaleString()}</td>`;
@@ -525,11 +516,6 @@ function renderLeaderboardControls(type){
 function renderLeaderboardRows(type){
   const body=document.getElementById(leaderboardBodyId(type));
   if(!body)return;
-
-  if(!leaderboardView[type]){
-    updateLeaderboardViewUI(type);
-    return;
-  }
 
   if(leaderboardView[type]==="club"){
     renderClubLeaderboardRows(type);
@@ -3866,9 +3852,11 @@ function bindEvents(){
     const rankingNav=e.target.closest('a[data-v14-target="singles"],a[data-v14-target="doubles"]');
     if(rankingNav){
       const type=rankingNav.dataset.v14Target;
-      leaderboardView[type]="";
+      leaderboardView[type]="region";
+      leaderboardFilterVisible[type]=false;
       leaderboardVisibleCount[type]=LEADERBOARD_INITIAL_COUNT;
       updateLeaderboardViewUI(type);
+      renderLeaderboardRows(type);
     }
 
     const leaderboardMode=e.target.closest("[data-leaderboard-mode]");
@@ -3878,6 +3866,7 @@ function bindEvents(){
       const mode=leaderboardMode.dataset.leaderboardMode;
       if((type!=="singles"&&type!=="doubles")||(mode!=="region"&&mode!=="club"))return;
       leaderboardView[type]=mode;
+      leaderboardFilterVisible[type]=true;
       leaderboardVisibleCount[type]=LEADERBOARD_INITIAL_COUNT;
       updateLeaderboardViewUI(type);
       if(type==="doubles"&&mode==="club"){
