@@ -103,3 +103,8 @@
     padding-left:13px;
   }
 }
+
+/* Keep ranking filters hidden until the visitor chooses Region Ranking or Club Ranking. */
+html body :is(#singles,#doubles) .leaderboard-region-toolbar.is-hidden{
+  display:none !important;
+}

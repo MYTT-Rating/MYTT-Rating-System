@@ -213,7 +213,7 @@ const leaderboardVisibleCount={
   singles:LEADERBOARD_INITIAL_COUNT,
   doubles:LEADERBOARD_INITIAL_COUNT
 };
-const leaderboardView={singles:"region",doubles:"region"};
+const leaderboardView={singles:"",doubles:""};
 const leaderboardFilterState={
   singles:{region:"All Malaysia",club:""},
   doubles:{region:"All Malaysia",club:""}
@@ -351,7 +351,7 @@ function escapeClubHTML(value){
   return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function updateLeaderboardViewUI(type){
-  const mode=leaderboardView[type]||"region";
+  const mode=leaderboardView[type]||"";
   document.querySelectorAll(`[data-leaderboard-type="${type}"]`).forEach(button=>{
     const active=button.dataset.leaderboardMode===mode;
     button.classList.toggle("active",active);
@@ -359,12 +359,24 @@ function updateLeaderboardViewUI(type){
   });
 
   const toolbar=document.getElementById(type+"RegionToolbar");
+  const body=document.getElementById(leaderboardBodyId(type));
+  const boardCard=body?.closest(".board-card");
+  const controls=document.getElementById(leaderboardControlsId(type));
+
+  // On first entry, show only the Region Ranking / Club Ranking buttons.
+  if(!mode){
+    if(toolbar)toolbar.classList.add("is-hidden");
+    if(boardCard)boardCard.style.display="none";
+    if(body)body.innerHTML="";
+    if(controls)controls.innerHTML="";
+    return;
+  }
+
   if(!toolbar)return;
   const label=toolbar.querySelector("label");
   const select=toolbar.querySelector("select");
   if(!select)return;
 
-  // Keep the same compact filter row, changing its label/options by ranking mode.
   if(!select.dataset.regionOptions){
     select.dataset.regionOptions=select.innerHTML;
   }
@@ -391,7 +403,6 @@ function updateLeaderboardViewUI(type){
     select.value=leaderboardRegion(type);
   }
 
-  // Refresh the mobile picker after replacing the underlying select options.
   select.dispatchEvent(new Event("mytt:refresh-picker-options"));
 }
 function renderClubLeaderboardRows(type){
@@ -515,6 +526,11 @@ function renderLeaderboardRows(type){
   const body=document.getElementById(leaderboardBodyId(type));
   if(!body)return;
 
+  if(!leaderboardView[type]){
+    updateLeaderboardViewUI(type);
+    return;
+  }
+
   if(leaderboardView[type]==="club"){
     renderClubLeaderboardRows(type);
     return;
@@ -597,7 +613,9 @@ async function loadLeaderboard(csvUrl,bodyId,statusId,type,label){
     if(type==="doubles")doublesTeams=items;
 
     if(!items.length){
-      if(leaderboardView[type]==="club"){
+      if(!leaderboardView[type]){
+        renderLeaderboardRows(type);
+      }else if(leaderboardView[type]==="club"){
         renderClubLeaderboardRows(type);
       }else{
         body.innerHTML=`<tr><td colspan="7" class="loading">No data yet.</td></tr>`;
@@ -3845,6 +3863,14 @@ function bindEvents(){
     if(e.target.id==="playersFilter"||e.target.id==="playersSort"){playersCurrentPage=1;renderPlayers();}
   });
   document.addEventListener("click",e=>{
+    const rankingNav=e.target.closest('a[data-v14-target="singles"],a[data-v14-target="doubles"]');
+    if(rankingNav){
+      const type=rankingNav.dataset.v14Target;
+      leaderboardView[type]="";
+      leaderboardVisibleCount[type]=LEADERBOARD_INITIAL_COUNT;
+      updateLeaderboardViewUI(type);
+    }
+
     const leaderboardMode=e.target.closest("[data-leaderboard-mode]");
     if(leaderboardMode){
       e.preventDefault();
