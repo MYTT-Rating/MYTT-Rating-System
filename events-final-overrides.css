@@ -1,0 +1,102 @@
+
+/* Targeted Events correction. Appended last; clears all inherited duplicate artwork. */
+@media (max-width:768px) {
+ #events .mytt-event-partner-banner,
+ #events .mytt-event-partner-banner * {
+   background-image:none!important;
+ }
+ #events .mytt-event-partner-banner {
+   position:relative!important; isolation:isolate!important;
+   display:flex!important; align-items:center!important; justify-content:center!important;
+   gap:clamp(12px,4vw,24px)!important;
+   height:146px!important; min-height:146px!important;
+   padding:10px 14px!important; overflow:hidden!important; box-sizing:border-box!important;
+   background-color:#090306!important;
+   background-image:url("event-rating-day-bg.jpg")!important;
+   background-position:center center!important; background-size:cover!important; background-repeat:no-repeat!important;
+ }
+ #events .mytt-event-partner-banner::before,
+ #events .mytt-event-partner-banner::after,
+ #events .mytt-event-brand::before,#events .mytt-event-brand::after,
+ #events .mytt-event-partner::before,#events .mytt-event-partner::after {
+   content:none!important; display:none!important; background:none!important; background-image:none!important;
+ }
+ #events .mytt-event-brand,#events .mytt-event-partner {
+   position:relative!important; z-index:2!important; display:flex!important;
+   align-items:center!important; justify-content:center!important;
+   flex:0 1 112px!important; width:112px!important; height:112px!important;
+   max-width:32%!important; min-width:0!important; overflow:hidden!important;
+   padding:0!important; margin:0!important;
+ }
+ #events .mytt-event-brand {
+   background:transparent!important; background-image:none!important;
+   border:0!important; border-radius:0!important; box-shadow:none!important;
+ }
+ #events .mytt-event-partner {
+   background:#fff!important; background-image:none!important;
+   border:2px solid #fff!important; border-radius:50%!important; box-shadow:none!important;
+ }
+ #events .mytt-event-brand img,#events .mytt-event-partner img {
+   display:block!important; visibility:visible!important; opacity:1!important;
+   position:static!important; width:100%!important; height:100%!important;
+   max-width:100%!important; max-height:100%!important; object-fit:contain!important;
+   background:transparent!important; background-image:none!important;
+   filter:none!important; transform:none!important; mix-blend-mode:normal!important;
+ }
+ #events .mytt-event-partner-cross {
+   position:relative!important; z-index:3!important; flex:0 0 auto!important;
+   color:#fff!important; font-size:34px!important; line-height:1!important;
+ }
+ #events .mytt-event-card-compact {
+   display:block!important; overflow:hidden!important; width:100%!important;
+   border:2px solid #ed263b!important; border-radius:22px!important;
+   background:#08090b!important; box-sizing:border-box!important;
+ }
+ #events .mytt-event-card-content {padding:15px 17px 16px!important}
+ #events .mytt-event-card-title-row {
+   display:flex!important; align-items:center!important; justify-content:space-between!important;
+   gap:8px!important; margin:0 0 12px!important;
+ }
+ #events .mytt-event-card-title-row h3 {
+   margin:0!important; font-size:clamp(20px,5.2vw,25px)!important;
+   font-weight:950!important; font-style:italic!important; line-height:1.08!important;
+ }
+ #events .mytt-rated-badge {
+   display:inline-flex!important; align-items:center!important; white-space:nowrap!important;
+   border:1.5px solid #edcf42!important; border-radius:13px!important;
+   padding:5px 8px!important; color:#f1d34b!important; background:transparent!important;
+   font-size:10px!important; font-weight:900!important;
+ }
+ #events .mytt-event-meta {display:grid!important; gap:10px!important; margin:0 0 14px!important}
+ #events .mytt-event-meta>div {
+   display:grid!important; grid-template-columns:25px minmax(0,1fr)!important;
+   align-items:center!important; gap:8px!important;
+ }
+ #events .mytt-event-meta-icon {color:#f2384c!important; font-size:21px!important}
+ #events .mytt-event-meta strong {font-size:16px!important; line-height:1.25!important}
+ #events .mytt-event-meta small.mytt-event-inline {
+   display:inline!important; margin-left:4px!important; color:#d0d0d0!important;
+   font-size:14px!important; font-weight:500!important;
+ }
+ #events .mytt-event-card-footer {display:block!important; margin:0!important; padding:0!important}
+ #events .mytt-event-card-spots {display:none!important}
+ #events .me5-register-wrap {display:block!important; width:100%!important; margin:0!important}
+ #events a.me5-register,#events button.me5-register {
+   display:flex!important; align-items:center!important; justify-content:center!important;
+   width:100%!important; min-height:52px!important; height:52px!important;
+   margin:0!important; padding:8px 12px!important; box-sizing:border-box!important;
+   border:1px solid #20e653!important; border-radius:13px!important;
+   background:linear-gradient(180deg,#09df48,#00c536)!important;
+   color:#fff!important; font-size:15px!important; font-weight:900!important;
+   line-height:1.15!important; box-shadow:0 3px 10px #00c83b30!important;
+ }
+ #events .mytt-events-page-title {display:flex!important; align-items:center!important; gap:14px!important; margin:0 18px 14px!important}
+ #events .mytt-events-page-title span {color:#f12c43!important; font-size:32px!important}
+ #events .mytt-events-page-title h2 {margin:0!important; color:#fff!important; font-size:34px!important; font-weight:950!important; font-style:italic!important}
+ #events .mytt-events-toolbar {display:block!important; margin:0 18px 16px!important}
+ #events .mytt-event-view-tabs {display:grid!important; grid-template-columns:1.15fr .9fr 1.15fr!important; gap:8px!important}
+ #events .mytt-event-view-button {height:46px!important; border:1px solid #48484c!important; border-radius:14px!important; background:#111216!important; color:#ddd!important; font-size:13px!important; font-weight:850!important; font-style:italic!important}
+ #events .mytt-event-view-button.active {background:linear-gradient(110deg,#ff4b58,#e9162d)!important; border-color:#ff3b4d!important; color:#fff!important}
+ #events .mytt-event-region-wrap {display:flex!important; align-items:center!important; gap:12px!important; height:52px!important; margin-top:10px!important; padding:0 15px!important; border:1px solid #48484c!important; border-radius:14px!important; background:#101115!important; color:#fff!important}
+ #events .mytt-event-region-wrap select {flex:1!important; width:100%!important; border:0!important; background:transparent!important; color:#fff!important; font-size:16px!important; font-weight:750!important}
+}
