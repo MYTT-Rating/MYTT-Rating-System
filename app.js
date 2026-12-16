@@ -2836,8 +2836,8 @@ function eventCardHTML(event){
         ${event?.myttRated ? `<span class="mytt-rated-badge">♜ MYTT RATED</span>` : ``}
       </div>
       <div class="mytt-event-meta">
-        <div><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}<small class="mytt-event-inline-detail"> · ${time}</small></strong></div>
-        <div><span class="mytt-event-meta-icon">●</span><strong>${venue}<small class="mytt-event-inline-detail"> · ${format}</small></strong></div>
+        <div><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}<small class="mytt-event-inline">${time}</small></strong></div>
+        <div><span class="mytt-event-meta-icon">●</span><strong>${venue}<small class="mytt-event-inline">${format}</small></strong></div>
       </div>
       ${description && description !== "Official MYTT rating matches." ? `<p class="mytt-event-card-description">${description}</p>` : ``}
       <div class="mytt-event-card-footer">
