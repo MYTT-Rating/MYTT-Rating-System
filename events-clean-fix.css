@@ -1,0 +1,61 @@
+
+/* Clean Events correction: unique background asset; no logo artwork in the banner itself. */
+@media(max-width:768px){
+ #events .mytt-event-partner-banner{
+   position:relative!important;isolation:isolate!important;
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   gap:clamp(12px,4vw,24px)!important;
+   height:138px!important;min-height:138px!important;padding:8px 14px!important;
+   overflow:hidden!important;box-sizing:border-box!important;
+   background:#080306 url("events-arena-clean-v1.jpg") center/cover no-repeat!important;
+ }
+ #events .mytt-event-partner-banner::before,
+ #events .mytt-event-partner-banner::after{content:none!important;display:none!important;background:none!important}
+ #events .mytt-event-brand::before,#events .mytt-event-brand::after,
+ #events .mytt-event-partner::before,#events .mytt-event-partner::after{content:none!important;display:none!important;background:none!important}
+ #events .mytt-event-brand,#events .mytt-event-partner{
+   position:relative!important;z-index:2!important;display:flex!important;
+   align-items:center!important;justify-content:center!important;
+   flex:0 1 108px!important;width:108px!important;height:108px!important;
+   max-width:32%!important;min-width:0!important;overflow:hidden!important;
+ }
+ #events .mytt-event-brand{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ #events .mytt-event-partner{background:#fff!important;border:2px solid #fff!important;border-radius:50%!important;box-shadow:none!important}
+ #events .mytt-event-brand img,#events .mytt-event-partner img{
+   display:block!important;visibility:visible!important;opacity:1!important;
+   width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+   object-fit:contain!important;filter:none!important;transform:none!important
+ }
+ #events .mytt-event-partner-cross{position:relative!important;z-index:3!important;color:#fff!important;font-size:34px!important}
+ #events .mytt-event-card-compact{border:2px solid #ef263b!important;border-radius:22px!important;overflow:hidden!important;background:#08090b!important}
+ #events .mytt-event-card-content{padding:15px 16px 16px!important}
+ #events .mytt-event-card-title-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 13px!important}
+ #events .mytt-event-card-title-row h3{font-size:clamp(20px,5.3vw,25px)!important;line-height:1.05!important;font-style:italic!important}
+ #events .mytt-rated-badge{display:inline-flex!important;white-space:nowrap!important;border:1.5px solid #f0d24a!important;border-radius:13px!important;color:#f0d24a!important;background:transparent!important;padding:5px 8px!important;font-size:10px!important}
+ #events .mytt-event-meta{display:grid!important;gap:10px!important;margin:0 0 14px!important}
+ #events .mytt-event-meta>div{display:grid!important;grid-template-columns:25px minmax(0,1fr)!important;align-items:center!important;gap:8px!important}
+ #events .mytt-event-meta-icon{color:#f23a4d!important;font-size:21px!important}
+ #events .mytt-event-meta strong{font-size:16px!important;line-height:1.22!important}
+ #events .mytt-event-meta small{display:inline!important;margin-left:5px!important;color:#d0d0d0!important;font-size:14px!important;font-weight:500!important}
+ #events .mytt-event-card-footer{display:block!important;margin:0!important;padding:0!important}
+ #events .mytt-event-card-spots{display:none!important}
+ #events .me5-register-wrap{display:block!important;width:100%!important;margin:0!important}
+ #events a.me5-register,#events button.me5-register{
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   width:100%!important;height:52px!important;min-height:52px!important;
+   margin:0!important;padding:8px 12px!important;box-sizing:border-box!important;
+   border:1px solid #21e95b!important;border-radius:13px!important;
+   background:linear-gradient(180deg,#0be64b,#00c638)!important;
+   color:#fff!important;font-size:15px!important;font-weight:900!important;
+   box-shadow:0 3px 12px #00c83b30!important
+ }
+ #events .mytt-events-page-title{display:flex!important;align-items:center!important;gap:14px!important;margin:0 18px 14px!important}
+ #events .mytt-events-page-title span{color:#f12c43!important;font-size:32px!important}
+ #events .mytt-events-page-title h2{margin:0!important;color:#fff!important;font-size:34px!important;font-weight:950!important;font-style:italic!important}
+ #events .mytt-events-toolbar{display:block!important;margin:0 18px 16px!important}
+ #events .mytt-event-view-tabs{display:grid!important;grid-template-columns:1.15fr .9fr 1.15fr!important;gap:8px!important}
+ #events .mytt-event-view-button{height:46px!important;border:1px solid #48484c!important;border-radius:14px!important;background:#111216!important;color:#ddd!important;font-size:13px!important;font-weight:850!important;font-style:italic!important}
+ #events .mytt-event-view-button.active{background:linear-gradient(110deg,#ff4b58,#e9162d)!important;border-color:#ff3b4d!important;color:#fff!important}
+ #events .mytt-event-region-wrap{display:flex!important;align-items:center!important;gap:12px!important;height:52px!important;margin-top:10px!important;padding:0 15px!important;border:1px solid #48484c!important;border-radius:14px!important;background:#101115!important;color:#fff!important}
+ #events .mytt-event-region-wrap select{flex:1!important;width:100%!important;border:0!important;background:transparent!important;color:#fff!important;font-size:16px!important;font-weight:750!important}
+}
