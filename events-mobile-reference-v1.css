@@ -1,0 +1,150 @@
+
+/* MYTT EVENTS — Reference layout, mobile only. Loaded last from index.html. */
+@media (max-width: 768px) {
+  html body #events .target-event-shell {
+    display:block !important; width:100% !important; min-width:0 !important;
+    margin:0 !important; padding:0 !important; background:transparent !important;
+  }
+  html body #events .mytt-event-v5 {
+    display:block !important; width:100% !important; margin:0 !important;
+    padding:0 16px 18px !important; box-sizing:border-box !important;
+  }
+  html body #events .mytt-event-card-compact {
+    display:block !important; width:100% !important; box-sizing:border-box !important;
+    overflow:hidden !important; border:2px solid #ed263b !important;
+    border-radius:26px !important; color:#fff !important;
+    background:linear-gradient(160deg,#12090b 0%,#08090b 58%,#050607 100%) !important;
+    box-shadow:0 0 0 1px rgba(239,36,57,.15),0 10px 28px rgba(0,0,0,.42) !important;
+  }
+  html body #events .mytt-event-partner-banner {
+    position:relative !important; z-index:0 !important; isolation:isolate !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    gap:clamp(12px,3.5vw,26px) !important;
+    width:100% !important; height:156px !important; min-height:156px !important;
+    padding:12px 14px !important; box-sizing:border-box !important; overflow:hidden !important;
+    background:#140407 url("event-rating-day-bg.jpg") center center / cover no-repeat !important;
+  }
+  html body #events .mytt-event-partner-banner::before {
+    content:"" !important; position:absolute !important; inset:0 !important; z-index:-1 !important;
+    background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.22) 50%,rgba(0,0,0,.05)) !important;
+    pointer-events:none !important;
+  }
+  html body #events .mytt-event-partner-banner::after { content:none !important; }
+  html body #events .mytt-event-brand,
+  html body #events .mytt-event-partner {
+    position:relative !important; z-index:1 !important; display:flex !important;
+    align-items:center !important; justify-content:center !important;
+    flex:0 1 126px !important; width:126px !important; height:126px !important;
+    min-width:0 !important; max-width:34% !important; box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  html body #events .mytt-event-brand {
+    background:transparent !important; border:0 !important; border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  html body #events .mytt-event-partner {
+    background:#fff !important; border:2px solid #fff !important;
+    border-radius:50% !important; box-shadow:0 3px 15px rgba(0,0,0,.4) !important;
+  }
+  html body #events .mytt-event-brand img,
+  html body #events .mytt-event-partner img {
+    display:block !important; width:100% !important; height:100% !important;
+    max-width:100% !important; max-height:100% !important; object-fit:contain !important;
+  }
+  html body #events .mytt-event-partner-cross {
+    position:relative !important; z-index:2 !important; flex:0 0 auto !important;
+    color:#fff !important; font-size:38px !important; line-height:1 !important;
+    font-weight:400 !important; margin:0 !important;
+  }
+  html body #events .mytt-event-card-content {
+    display:block !important; padding:18px 20px 20px !important;
+    box-sizing:border-box !important;
+  }
+  html body #events .mytt-event-card-title-row {
+    display:flex !important; align-items:center !important; justify-content:space-between !important;
+    gap:10px !important; margin:0 0 17px !important;
+  }
+  html body #events .mytt-event-card-title-row h3 {
+    flex:1 1 auto !important; min-width:0 !important; margin:0 !important;
+    color:#fff !important; font-size:clamp(21px,5.6vw,29px) !important;
+    font-weight:950 !important; font-style:italic !important; line-height:1.08 !important;
+    letter-spacing:-.5px !important;
+  }
+  html body #events .mytt-rated-badge {
+    display:inline-flex !important; align-items:center !important; justify-content:center !important;
+    flex:0 0 auto !important; white-space:nowrap !important;
+    border:2px solid #e9c83f !important; border-radius:16px !important;
+    padding:6px 9px !important; color:#f4d64e !important; background:transparent !important;
+    font-size:clamp(9px,2.5vw,12px) !important; font-weight:900 !important;
+  }
+  html body #events .mytt-event-meta {
+    display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+    gap:13px !important; margin:0 0 18px !important;
+  }
+  html body #events .mytt-event-meta > div {
+    display:grid !important; grid-template-columns:30px minmax(0,1fr) !important;
+    align-items:center !important; column-gap:9px !important; min-width:0 !important;
+  }
+  html body #events .mytt-event-meta-icon {
+    grid-column:1 !important; grid-row:1 / span 2 !important;
+    color:#ff3b4b !important; font-size:25px !important; line-height:1 !important;
+    font-weight:900 !important; text-align:center !important;
+  }
+  html body #events .mytt-event-meta strong {
+    grid-column:2 !important; grid-row:1 !important; min-width:0 !important;
+    color:#fff !important; font-size:clamp(16px,4.4vw,20px) !important;
+    font-weight:850 !important; line-height:1.2 !important; overflow-wrap:anywhere !important;
+  }
+  html body #events .mytt-event-meta small {
+    grid-column:2 !important; grid-row:2 !important; display:block !important;
+    margin-top:2px !important; color:rgba(255,255,255,.7) !important;
+    font-size:14px !important; line-height:1.2 !important;
+  }
+  html body #events .mytt-event-card-description {
+    margin:0 0 14px !important; color:rgba(255,255,255,.72) !important;
+    font-size:13px !important; line-height:1.4 !important;
+  }
+  html body #events .mytt-event-card-footer {
+    display:block !important; width:100% !important; margin:0 !important;
+    padding:0 !important; box-sizing:border-box !important;
+  }
+  html body #events .mytt-event-card-spots { display:none !important; }
+  html body #events .me5-register-wrap {
+    display:block !important; position:static !important; float:none !important;
+    width:100% !important; max-width:none !important; min-width:0 !important;
+    margin:0 !important; padding:0 !important; box-sizing:border-box !important;
+  }
+  html body #events a.me5-register,
+  html body #events button.me5-register {
+    display:flex !important; position:static !important; align-items:center !important;
+    justify-content:center !important; width:100% !important; min-width:0 !important;
+    min-height:62px !important; height:auto !important; margin:0 !important;
+    padding:12px 14px !important; box-sizing:border-box !important;
+    border:1px solid rgba(255,255,255,.42) !important; border-radius:17px !important;
+    clip-path:none !important; color:#fff !important;
+    background:linear-gradient(180deg,#0be94b 0%,#00c637 100%) !important;
+    box-shadow:0 5px 17px rgba(0,205,55,.28),inset 0 1px 1px rgba(255,255,255,.35) !important;
+    text-align:center !important; text-decoration:none !important;
+    font-size:clamp(14px,3.9vw,18px) !important; font-weight:950 !important;
+    line-height:1.15 !important;
+  }
+  html body #events .me5-register span { display:inline !important; font-size:inherit !important; }
+  html body #events .me5-register.disabled { opacity:.6 !important; }
+}
+@media (max-width: 390px) {
+  html body #events .mytt-event-v5 { padding-left:12px !important; padding-right:12px !important; }
+  html body #events .mytt-event-partner-banner { height:136px !important; min-height:136px !important; }
+  html body #events .mytt-event-brand,
+  html body #events .mytt-event-partner { flex-basis:104px !important; width:104px !important; height:104px !important; }
+  html body #events .mytt-event-card-content { padding:15px 14px 16px !important; }
+  html body #events .mytt-event-card-title-row h3 { font-size:20px !important; }
+  html body #events .mytt-rated-badge { font-size:9px !important; padding:5px 7px !important; }
+}
+
+@media (max-width: 768px) {
+  html body #events .mytt-event-meta strong small.mytt-event-meta-inline {
+    display:inline !important; grid-column:auto !important; grid-row:auto !important;
+    margin:0 !important; padding:0 !important; color:rgba(255,255,255,.72) !important;
+    font-size:.88em !important; font-weight:500 !important; white-space:normal !important;
+  }
+}
