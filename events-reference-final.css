@@ -234,3 +234,54 @@
     line-height: 1.2 !important;
   }
 }
+
+
+/* Events header spacing + distinct venue and format icons */
+@media screen and (max-width: 768px) {
+  html body #events {
+    margin-top: -22px !important;
+  }
+  html body #events .mytt-event-meta .mytt-event-place-format-row {
+    display: grid !important;
+    grid-template-columns: 18px minmax(0, 1fr) 16px auto !important;
+    align-items: center !important;
+    column-gap: 5px !important;
+    width: 100% !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-venue-icon,
+  html body #events .mytt-event-place-format-row .mytt-format-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 17px !important;
+    height: 19px !important;
+    color: #f2384c !important;
+    line-height: 1 !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-venue-icon svg {
+    display: block !important;
+    width: 17px !important;
+    height: 19px !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-format-icon svg {
+    display: block !important;
+    width: 15px !important;
+    height: 17px !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-event-venue {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-format-icon {
+    grid-column: 3 !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-event-format {
+    grid-column: 4 !important;
+    justify-self: end !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+}

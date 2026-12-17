@@ -2837,7 +2837,16 @@ function eventCardHTML(event){
       </div>
       <div class="mytt-event-meta">
         <div class="mytt-event-date-row"><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}<small class="mytt-event-inline-time"> · ${time}</small></strong></div>
-        <div class="mytt-event-place-format-row"><span class="mytt-event-meta-icon">●</span><strong class="mytt-event-venue">${venue}</strong><small class="mytt-event-format">${format}</small></div>
+        <div class="mytt-event-place-format-row">
+          <span class="mytt-event-meta-icon mytt-venue-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <strong class="mytt-event-venue">${venue}</strong>
+          <span class="mytt-event-meta-icon mytt-format-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M8 4h8M9 3h6v3H9zM6 5H4v16h16V5h-2M8 10h8M8 14h8M8 18h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <small class="mytt-event-format">${format}</small>
+        </div>
       </div>
       ${description && description !== "Official MYTT rating matches." ? `<p class="mytt-event-card-description">${description}</p>` : ``}
       <div class="mytt-event-card-footer">
