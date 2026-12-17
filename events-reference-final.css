@@ -286,3 +286,54 @@
     margin: 0 !important;
   }
 }
+
+
+/* TRUE MOBILE WIDTH FIX: let the Events section use the full viewport width. */
+@media screen and (max-width: 768px) {
+  html body section#events.events-section {
+    position: relative !important;
+    left: 50% !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-width: 100vw !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+  }
+
+  html body section#events.events-section .mytt-events-page-title {
+    width: auto !important;
+    margin-left: 18px !important;
+    margin-right: 18px !important;
+  }
+
+  html body section#events.events-section .mytt-events-toolbar {
+    width: auto !important;
+    margin-left: 18px !important;
+    margin-right: 18px !important;
+  }
+
+  html body section#events.events-section #eventsGrid.events-grid {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body section#events.events-section #eventsGrid.events-grid > .target-event-shell,
+  html body section#events.events-section #eventsGrid.events-grid .mytt-event-v5,
+  html body section#events.events-section #eventsGrid.events-grid .mytt-event-card-compact {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
