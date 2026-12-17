@@ -404,3 +404,26 @@
     padding-top: 0 !important;
   }
 }
+
+
+/* Remove the redundant lower red stripe inside the partner-logo banner.
+   Keep the card's outer red border and the stadium background intact. */
+@media screen and (max-width: 768px) {
+  html body #events .mytt-event-partner-banner {
+    position: relative !important;
+    border-top: 0 !important;
+  }
+  html body #events .mytt-event-partner-banner::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: 5 !important;
+    top: 3px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 2px !important;
+    background: #090306 !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+  }
+}
