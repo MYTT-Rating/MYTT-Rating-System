@@ -383,3 +383,24 @@
     box-shadow: none !important;
   }
 }
+
+
+/* TOP CLIP CORRECTION: cancel every previous negative top offset.
+   Keep Events in normal document flow; tighten spacing inside the section instead. */
+@media screen and (max-width: 768px) {
+  html body section#events.events-section,
+  html body #events {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+    overflow: visible !important;
+    clip-path: none !important;
+  }
+
+  html body section#events.events-section .mytt-events-page-title {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
