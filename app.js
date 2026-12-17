@@ -2836,8 +2836,8 @@ function eventCardHTML(event){
         ${event?.myttRated ? `<span class="mytt-rated-badge">♜ MYTT RATED</span>` : ``}
       </div>
       <div class="mytt-event-meta">
-        <div><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}<small class="mytt-event-inline"> · ${time}</small></strong></div>
-        <div><span class="mytt-event-meta-icon">●</span><strong>${venue}<small class="mytt-event-inline"> · ${format}</small></strong></div>
+        <div><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}</strong><small>${time}</small></div>
+        <div><span class="mytt-event-meta-icon">●</span><strong>${venue}</strong><small>${format}</small></div>
       </div>
       ${description && description !== "Official MYTT rating matches." ? `<p class="mytt-event-card-description">${description}</p>` : ``}
       <div class="mytt-event-card-footer">
@@ -2845,7 +2845,13 @@ function eventCardHTML(event){
           <strong>${capacity > 0 ? remaining : "∞"}</strong>
           <div><span>${capacity > 0 ? "SPOTS LEFT" : "OPEN CAPACITY"}</span><small>${capacity > 0 ? `${filled} / ${capacity} registered` : `${filled} registered`}</small></div>
         </div>
-        <div class="me5-register-wrap">${whatsappGroupUrl ? `<a class="me5-register mytt-whatsapp-register" href="${whatsappGroupUrl}" target="_blank" rel="noopener noreferrer"><span>☏ &nbsp; JOIN REGISTRATION GROUP</span></a>` : mobileRegisterButton}</div>
+        <div class="me5-register-wrap">${whatsappGroupUrl ? `<a class="me5-register mytt-whatsapp-register" href="${whatsappGroupUrl}" target="_blank" rel="noopener noreferrer"><span class="mytt-whatsapp-label">
+        <svg class="mytt-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3.2A12.2 12.2 0 0 0 5.5 21.6L4 28l6.6-1.7A12.2 12.2 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M12.1 10.2c-.4-.9-.9-.9-1.3-.9h-1c-.4 0-.9.2-1.2.7-.4.5-1.6 1.6-1.6 3.8s1.6 4.4 1.8 4.7c.2.3 3.1 5 7.6 6.8 3.7 1.5 4.5 1.2 5.3 1.1.8-.1 2.7-1.1 3.1-2.1.4-1 .4-1.9.3-2.1-.1-.2-.4-.3-.9-.6l-3-1.5c-.4-.2-.7-.3-1 .2-.3.5-1.2 1.5-1.5 1.8-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.7-2.6-3.2-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8l-1.3-3.2Z" fill="currentColor" transform="translate(2 0) scale(.86)"/>
+        </svg>
+        <span>JOIN REGISTRATION GROUP</span>
+      </span></a>` : mobileRegisterButton}</div>
       </div>
     </div>
   </article>

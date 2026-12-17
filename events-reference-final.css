@@ -144,3 +144,38 @@
     line-height: 1 !important;
   }
 }
+
+
+/* WhatsApp CTA refinement: recognizable icon, slightly taller button, tighter bottom gap. */
+@media screen and (max-width: 768px) {
+  html body #events .mytt-event-card-compact .mytt-event-card-content {
+    padding-bottom: 5px !important;
+  }
+  html body #events .mytt-event-card-compact .me5-register-wrap a.me5-register.mytt-whatsapp-register {
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    padding: 0 8px !important;
+    line-height: 26px !important;
+  }
+  html body #events .mytt-whatsapp-register .mytt-whatsapp-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+  }
+  html body #events .mytt-whatsapp-register .mytt-whatsapp-icon {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+    color: #fff !important;
+  }
+  html body #events .mytt-whatsapp-register .mytt-whatsapp-label > span {
+    display: inline !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+  }
+}
