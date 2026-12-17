@@ -88,3 +88,38 @@
     border-radius: 9px !important;
   }
 }
+
+
+/* Compact the whole Events header stack and move it closer to the site header. */
+@media screen and (max-width: 768px) {
+  html body #events {
+    margin-top: -14px !important;
+    padding-top: 0 !important;
+  }
+  html body #events .mytt-events-page-title {
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+    gap: 9px !important;
+  }
+  html body #events .mytt-events-toolbar {
+    margin-top: 0 !important;
+    margin-bottom: 9px !important;
+  }
+  html body #events .mytt-event-view-tabs {
+    gap: 5px !important;
+  }
+  html body #events .mytt-events-toolbar .mytt-event-view-tabs > button.mytt-event-view-button {
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    line-height: 26px !important;
+    font-size: 10.5px !important;
+    border-radius: 8px !important;
+  }
+  html body #events .mytt-event-region-wrap {
+    height: 35px !important;
+    min-height: 35px !important;
+    margin-top: 6px !important;
+    border-radius: 10px !important;
+  }
+}
