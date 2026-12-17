@@ -2836,8 +2836,8 @@ function eventCardHTML(event){
         ${event?.myttRated ? `<span class="mytt-rated-badge">♜ MYTT RATED</span>` : ``}
       </div>
       <div class="mytt-event-meta">
-        <div><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}</strong><small>${time}</small></div>
-        <div><span class="mytt-event-meta-icon">●</span><strong>${venue}</strong><small>${format}</small></div>
+        <div class="mytt-event-date-row"><span class="mytt-event-meta-icon">▦</span><strong>${dateMain}${weekday ? ` · ${weekday}` : ``}<small class="mytt-event-inline-time"> · ${time}</small></strong></div>
+        <div class="mytt-event-place-format-row"><span class="mytt-event-meta-icon">●</span><strong class="mytt-event-venue">${venue}</strong><small class="mytt-event-format">${format}</small></div>
       </div>
       ${description && description !== "Official MYTT rating matches." ? `<p class="mytt-event-card-description">${description}</p>` : ``}
       <div class="mytt-event-card-footer">
@@ -2847,8 +2847,8 @@ function eventCardHTML(event){
         </div>
         <div class="me5-register-wrap">${whatsappGroupUrl ? `<a class="me5-register mytt-whatsapp-register" href="${whatsappGroupUrl}" target="_blank" rel="noopener noreferrer"><span class="mytt-whatsapp-label">
         <svg class="mytt-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d="M16 3.2A12.2 12.2 0 0 0 5.5 21.6L4 28l6.6-1.7A12.2 12.2 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M12.1 10.2c-.4-.9-.9-.9-1.3-.9h-1c-.4 0-.9.2-1.2.7-.4.5-1.6 1.6-1.6 3.8s1.6 4.4 1.8 4.7c.2.3 3.1 5 7.6 6.8 3.7 1.5 4.5 1.2 5.3 1.1.8-.1 2.7-1.1 3.1-2.1.4-1 .4-1.9.3-2.1-.1-.2-.4-.3-.9-.6l-3-1.5c-.4-.2-.7-.3-1 .2-.3.5-1.2 1.5-1.5 1.8-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.7-2.6-3.2-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8l-1.3-3.2Z" fill="currentColor" transform="translate(2 0) scale(.86)"/>
+          <path d="M16 2.8a13 13 0 0 0-11.2 19.6L3.2 29l6.8-1.8A13 13 0 1 0 16 2.8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.2 9.4c-.4-.5-.8-.6-1.2-.6h-.8c-.4 0-.8.2-1.1.6-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.3 2.8 4.5 6.9 6.1 3.4 1.3 4.1 1.1 4.8 1 .7-.1 2.4-1 2.8-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.2-.7-.2-.9.2-.3.4-1.1 1.3-1.4 1.6-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.4-2.3-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.2-2.9Z" fill="currentColor" transform="translate(2.3 0) scale(.88)"/>
         </svg>
         <span>JOIN REGISTRATION GROUP</span>
       </span></a>` : mobileRegisterButton}</div>

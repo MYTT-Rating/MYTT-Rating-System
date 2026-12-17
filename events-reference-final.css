@@ -179,3 +179,58 @@
     line-height: 1 !important;
   }
 }
+
+
+/* Event details layout: date/time on one line; venue and format share the next line. */
+@media screen and (max-width: 768px) {
+  html body #events .mytt-event-meta {
+    display: grid !important;
+    gap: 5px !important;
+  }
+  html body #events .mytt-event-meta > .mytt-event-date-row {
+    display: grid !important;
+    grid-template-columns: 18px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+  html body #events .mytt-event-date-row > strong {
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+  html body #events .mytt-event-date-row .mytt-event-inline-time {
+    display: inline !important;
+    white-space: nowrap !important;
+    margin-left: 3px !important;
+    font-size: 12px !important;
+  }
+  html body #events .mytt-event-meta > .mytt-event-place-format-row {
+    display: grid !important;
+    grid-template-columns: 18px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: 5px !important;
+    min-width: 0 !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-event-meta-icon {
+    grid-column: 1 !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-event-venue {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+  }
+  html body #events .mytt-event-place-format-row .mytt-event-format {
+    display: block !important;
+    grid-column: 3 !important;
+    justify-self: end !important;
+    margin: 0 !important;
+    padding-left: 6px !important;
+    white-space: nowrap !important;
+    color: #ddd !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+}
