@@ -38,3 +38,35 @@
  #events a.me5-register,#events button.me5-register{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important;padding:0 8px!important;box-sizing:border-box!important;border:1px solid #14e84e!important;border-radius:9px!important;clip-path:none!important;background:linear-gradient(180deg,#09e746,#00c532)!important;color:#fff!important;font-size:12px!important;line-height:1!important;font-weight:900!important;text-align:center!important;text-decoration:none!important;box-shadow:none!important}
  #events a.me5-register span,#events button.me5-register span{display:inline!important;font-size:12px!important;line-height:1!important;white-space:nowrap!important}
 }
+
+
+/* Typography refinement for Events heading and status filters */
+@media (max-width: 768px) {
+  #events .mytt-events-page-title {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  #events .mytt-events-page-title span {
+    font-size: 27px !important;
+  }
+  #events .mytt-events-page-title h2 {
+    font-size: 29px !important;
+    letter-spacing: -0.7px !important;
+    font-weight: 900 !important;
+  }
+  #events .mytt-event-view-tabs {
+    grid-template-columns: 1.12fr 0.84fr 1.12fr !important;
+    gap: 7px !important;
+  }
+  #events .mytt-event-view-button {
+    height: 36px !important;
+    padding: 0 4px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.1px !important;
+    font-weight: 800 !important;
+    font-style: italic !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+}
