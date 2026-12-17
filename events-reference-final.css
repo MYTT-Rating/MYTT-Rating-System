@@ -286,23 +286,3 @@
     margin: 0 !important;
   }
 }
-
-
-/* Slightly wider mobile Events layout: bring content closer to screen edges. */
-@media screen and (max-width: 768px) {
-  html body #events .mytt-events-page-title {
-    margin-left: 12px !important;
-    margin-right: 12px !important;
-  }
-  html body #events .mytt-events-toolbar {
-    margin-left: 12px !important;
-    margin-right: 12px !important;
-  }
-  html body #events .events-grid {
-    padding-left: 7px !important;
-    padding-right: 7px !important;
-  }
-  html body #events .mytt-event-card-compact {
-    width: 100% !important;
-  }
-}
