@@ -123,3 +123,24 @@
     border-radius: 10px !important;
   }
 }
+
+
+/* Compact the green WhatsApp registration button on mobile. */
+@media screen and (max-width: 768px) {
+  html body #events .mytt-event-card-compact .mytt-event-card-footer .me5-register-wrap a.me5-register,
+  html body #events .mytt-event-card-compact .mytt-event-card-footer .me5-register-wrap button.me5-register {
+    box-sizing: border-box !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    padding: 0 8px !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    line-height: 22px !important;
+  }
+  html body #events .mytt-event-card-compact .mytt-event-card-footer .me5-register-wrap a.me5-register span,
+  html body #events .mytt-event-card-compact .mytt-event-card-footer .me5-register-wrap button.me5-register span {
+    font-size: 11px !important;
+    line-height: 1 !important;
+  }
+}
