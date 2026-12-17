@@ -334,3 +334,52 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* Final visual refinement: bring Events upward, remove the banner's stray top stripe,
+   and scale partner logos down slightly without changing the card layout. */
+@media screen and (max-width: 768px) {
+  html body section#events.events-section {
+    margin-top: -10px !important;
+    padding-top: 0 !important;
+  }
+
+  html body section#events.events-section .mytt-events-page-title {
+    margin-top: 0 !important;
+  }
+
+  /* Remove only decorative inner lines; retain the outer red card border. */
+  html body #events .mytt-event-card-compact::before,
+  html body #events .mytt-event-card-compact::after,
+  html body #events .mytt-event-partner-banner::before,
+  html body #events .mytt-event-partner-banner::after {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html body #events .mytt-event-partner-banner {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+    background-position: center center !important;
+  }
+
+  html body #events .mytt-event-brand,
+  html body #events .mytt-event-partner {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+  }
+
+  html body #events .mytt-event-card-compact {
+    box-shadow: none !important;
+  }
+}
