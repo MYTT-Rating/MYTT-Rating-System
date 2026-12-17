@@ -70,3 +70,21 @@
     white-space: nowrap !important;
   }
 }
+
+
+/* FINAL FIX: physically shorten the three status-tab frames on mobile */
+@media screen and (max-width: 768px) {
+  html body #events .mytt-events-toolbar .mytt-event-view-tabs > button.mytt-event-view-button {
+    box-sizing: border-box !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    line-height: 28px !important;
+    font-size: 11px !important;
+    border-radius: 9px !important;
+  }
+}
