@@ -1056,6 +1056,688 @@ body:not(.admin-locked) .admin-login-gate{display:none}
 }
 </style>
 
+
+<style id="mytt-dynamic-round-fit-print-v2">
+/* MYTT Smart Draw: dynamically fit each complete round onto one A4 landscape sheet. */
+#myttPrintRoot { display: none; }
+
+@page { size: A4 landscape; margin: 7mm; }
+
+/* Keep the print layout active while measuring, not only after the browser
+   switches to print media. This makes the fit calculation deterministic. */
+body.mytt-print-measuring #myttPrintRoot {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100000px !important;
+  width: 283mm !important;
+  max-width: none !important;
+  visibility: hidden !important;
+}
+
+body.printing-singles, body.printing-doubles {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.printing-singles > *:not(#myttPrintRoot),
+  body.printing-doubles > *:not(#myttPrintRoot) {
+    display: none !important;
+  }
+
+  body.printing-singles #myttPrintRoot,
+  body.printing-doubles #myttPrintRoot {
+    display: block !important;
+    position: static !important;
+    width: 283mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body.printing-singles.mytt-print-measuring #myttPrintRoot,
+  body.printing-doubles.mytt-print-measuring #myttPrintRoot {
+    position: absolute !important;
+    top: 0 !important;
+    left: -100000px !important;
+    width: 283mm !important;
+    visibility: hidden !important;
+  }
+
+  /* A fixed printable box is measured before printing. Its inner content is
+     uniformly scaled by JS to fit the available A4 content area. */
+  .mytt-print-page {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 194mm !important;
+    min-height: 194mm !important;
+    max-height: 194mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    color: #111 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  .mytt-print-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .mytt-print-page-inner {
+    display: block !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: scale(var(--mytt-print-scale, 1)) !important;
+    transform-origin: top left !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  /* ---------- SINGLES ---------- */
+  body.printing-singles #myttPrintRoot .roundsection {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #111 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.printing-singles #myttPrintRoot .roundtitle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 3mm !important;
+    margin: 0 0 2mm !important;
+    padding: 2mm 2.5mm !important;
+    border: 1px solid #929ba6 !important;
+    background: #e9edf2 !important;
+    color: #111 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .roundtitle b {
+    color: #111 !important;
+    font-size: 11pt !important;
+    font-weight: 900 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .roundtitle span {
+    color: #222 !important;
+    font-size: 7pt !important;
+    font-weight: 700 !important;
+    text-align: right !important;
+  }
+
+  body.printing-singles #myttPrintRoot .groups {
+    display: grid !important;
+    grid-template-columns: repeat(var(--mytt-print-columns, 2), minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    grid-auto-rows: auto !important;
+    align-content: start !important;
+    align-items: start !important;
+    gap: 2mm !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body.printing-singles #myttPrintRoot .groupcard {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 1px solid #8793a1 !important;
+    border-radius: 1.5mm !important;
+    background: #fff !important;
+    color: #111 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.printing-singles #myttPrintRoot .grouphead {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1mm !important;
+    padding: 1mm 1.5mm !important;
+    border-bottom: 1px solid #c3cad2 !important;
+    background: #edf0f4 !important;
+    color: #111 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .grouphead b {
+    color: #111 !important;
+    font-size: 7pt !important;
+    line-height: 1.1 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .grouphead span {
+    color: #333 !important;
+    font-size: 5.8pt !important;
+    line-height: 1.1 !important;
+    text-align: right !important;
+  }
+
+  body.printing-singles #myttPrintRoot .chips {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: .5mm !important;
+    margin: 0 !important;
+    padding: .8mm 1.2mm .3mm !important;
+  }
+
+  body.printing-singles #myttPrintRoot .chip {
+    padding: .35mm 1mm !important;
+    border: 1px solid #c8ced6 !important;
+    border-radius: 8mm !important;
+    background: #fafafa !important;
+    color: #222 !important;
+    font-size: 5.8pt !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.printing-singles #myttPrintRoot .matchlist {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: .5mm 1mm 1mm !important;
+    overflow: visible !important;
+  }
+
+  body.printing-singles #myttPrintRoot .match {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 7mm 2.5mm 7mm minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    column-gap: .8mm !important;
+    row-gap: .45mm !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: .55mm 0 0 !important;
+    padding: .7mm 1mm !important;
+    border: 1px solid #e0e4e8 !important;
+    border-radius: 1mm !important;
+    background: #fff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.printing-singles #myttPrintRoot .match-meta {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1mm !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .no {
+    color: #444 !important;
+    font-size: 5.8pt !important;
+    line-height: 1 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .format-select {
+    width: auto !important;
+    min-width: 11mm !important;
+    max-width: 22mm !important;
+    padding: 0 .5mm !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #222 !important;
+    font-size: 5.8pt !important;
+    line-height: 1.1 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  body.printing-singles #myttPrintRoot .player {
+    min-width: 0 !important;
+    color: #111 !important;
+    font-size: 6.8pt !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.printing-singles #myttPrintRoot .match > .player:not(.right) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    text-align: right !important;
+  }
+
+  body.printing-singles #myttPrintRoot .match > .player.right {
+    grid-column: 5 !important;
+    grid-row: 2 !important;
+    text-align: left !important;
+  }
+
+  body.printing-singles #myttPrintRoot .score-box {
+    display: block !important;
+    width: 7mm !important;
+    min-width: 7mm !important;
+    height: 5.5mm !important;
+    min-height: 5.5mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #68727d !important;
+    border-radius: .8mm !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 7pt !important;
+    font-weight: 900 !important;
+    line-height: 5.5mm !important;
+    text-align: center !important;
+  }
+
+  body.printing-singles #myttPrintRoot .match > .score-box[data-side="1"] {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .match > .score-box[data-side="2"] {
+    grid-column: 4 !important;
+    grid-row: 2 !important;
+  }
+
+  body.printing-singles #myttPrintRoot .vs {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    color: #333 !important;
+    font-size: 6pt !important;
+  }
+
+  body.printing-singles #myttPrintRoot .referee-cell {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    justify-self: end !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    color: #654b08 !important;
+    font-size: 5.2pt !important;
+    line-height: 1.05 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+  }
+
+  body.printing-singles #myttPrintRoot .referee-cell strong {
+    color: #654b08 !important;
+    font-size: inherit !important;
+  }
+
+  /* Narrower cards use smaller controls before the final proportional fit. */
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="3"] .match {
+    grid-template-columns: minmax(0, 1fr) 6mm 2mm 6mm minmax(0, 1fr) !important;
+  }
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="3"] .player { font-size: 6.2pt !important; }
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="3"] .score-box {
+    width: 6mm !important; min-width: 6mm !important; height: 5mm !important; min-height: 5mm !important; line-height: 5mm !important; font-size: 6.3pt !important;
+  }
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="4"] .match,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="5"] .match,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="6"] .match {
+    grid-template-columns: minmax(0, 1fr) 5.2mm 1.8mm 5.2mm minmax(0, 1fr) !important;
+    column-gap: .45mm !important;
+    padding: .55mm .6mm !important;
+  }
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="4"] .player,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="5"] .player,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="6"] .player { font-size: 5.7pt !important; }
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="4"] .score-box,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="5"] .score-box,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="6"] .score-box {
+    width: 5.2mm !important; min-width: 5.2mm !important; height: 4.6mm !important; min-height: 4.6mm !important; line-height: 4.6mm !important; font-size: 5.8pt !important;
+  }
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="5"] .player,
+  .mytt-print-page[data-print-mode="singles"][data-print-columns="6"] .player { font-size: 5.2pt !important; }
+
+  /* ---------- DOUBLES ---------- */
+  body.printing-doubles #myttPrintRoot .doubles-round-section {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #111 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-round-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 3mm !important;
+    margin: 0 0 2mm !important;
+    padding: 2mm 2.5mm !important;
+    border: 1px solid #929ba6 !important;
+    background: #e9edf2 !important;
+    color: #111 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-round-title b {
+    color: #111 !important;
+    font-size: 11pt !important;
+    font-weight: 900 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-round-title span {
+    color: #333 !important;
+    font-size: 7pt !important;
+    text-align: right !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-groups {
+    display: grid !important;
+    grid-template-columns: repeat(var(--mytt-print-columns, 2), minmax(0, 1fr)) !important;
+    grid-auto-rows: auto !important;
+    align-items: start !important;
+    align-content: start !important;
+    gap: 2mm !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-group-card {
+    display: block !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #8793a1 !important;
+    border-radius: 1.5mm !important;
+    background: #fff !important;
+    color: #111 !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-group-head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1mm !important;
+    margin: 0 !important;
+    padding: 1mm 1.5mm !important;
+    border-bottom: 1px solid #c3cad2 !important;
+    background: #edf0f4 !important;
+    color: #111 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-group-head b {
+    color: #111 !important;
+    font-size: 7pt !important;
+    line-height: 1.1 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-group-head span {
+    color: #333 !important;
+    font-size: 5.8pt !important;
+    line-height: 1.1 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-group-teams {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: .5mm !important;
+    margin: 0 !important;
+    padding: .8mm 1.2mm .3mm !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-team-chip {
+    max-width: 100% !important;
+    padding: .35mm 1mm !important;
+    border: 1px solid #c8ced6 !important;
+    border-radius: 8mm !important;
+    background: #fafafa !important;
+    color: #222 !important;
+    font-size: 5.8pt !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-match-list {
+    display: grid !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: .3mm 1.2mm 1mm !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-match-card {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: .7mm 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e0e4e8 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-match-card:last-child { border-bottom: 0 !important; }
+
+  body.printing-doubles #myttPrintRoot .doubles-match-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1mm !important;
+    margin: 0 0 .4mm !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-match-number {
+    color: #333 !important;
+    font-size: 5.8pt !important;
+    font-weight: 900 !important;
+    line-height: 1.05 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-format-select {
+    width: auto !important;
+    min-width: 10mm !important;
+    max-width: 18mm !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #222 !important;
+    font-size: 5.8pt !important;
+    line-height: 1.05 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-scoreline {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 7mm 2.5mm 7mm minmax(0, 1fr) !important;
+    grid-auto-rows: auto !important;
+    align-items: center !important;
+    gap: .7mm !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-team-label {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111 !important;
+    font-size: 6.8pt !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-team-label.right { align-items: flex-start !important; text-align: left !important; }
+
+  body.printing-doubles #myttPrintRoot .doubles-team-label .doubles-player-name {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    color: #111 !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    text-align: inherit !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-score-box {
+    display: block !important;
+    width: 7mm !important;
+    min-width: 7mm !important;
+    height: 5.5mm !important;
+    min-height: 5.5mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #68727d !important;
+    border-radius: .8mm !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 7pt !important;
+    font-weight: 900 !important;
+    line-height: 5.5mm !important;
+    text-align: center !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-score-vs {
+    color: #333 !important;
+    font-size: 6pt !important;
+    text-align: center !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-referee {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: .3mm 0 0 !important;
+    border: 0 !important;
+    color: #654b08 !important;
+    font-size: 5.2pt !important;
+    font-weight: 700 !important;
+    line-height: 1.05 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-referee strong {
+    color: #654b08 !important;
+    font-size: inherit !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.printing-doubles #myttPrintRoot .doubles-status-pill {
+    display: inline-block !important;
+    padding: .2mm .8mm !important;
+    border: 1px solid #8793a1 !important;
+    border-radius: 5mm !important;
+    background: #f3f5f7 !important;
+    color: #333 !important;
+    font-size: 5pt !important;
+  }
+
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="3"] .doubles-scoreline {
+    grid-template-columns: minmax(0, 1fr) 6mm 2mm 6mm minmax(0, 1fr) !important;
+  }
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="3"] .doubles-team-label { font-size: 6.2pt !important; }
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="3"] .doubles-score-box {
+    width: 6mm !important; min-width: 6mm !important; height: 5mm !important; min-height: 5mm !important; line-height: 5mm !important; font-size: 6.3pt !important;
+  }
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="4"] .doubles-scoreline,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="5"] .doubles-scoreline,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="6"] .doubles-scoreline {
+    grid-template-columns: minmax(0, 1fr) 5.2mm 1.8mm 5.2mm minmax(0, 1fr) !important;
+    gap: .45mm !important;
+  }
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="4"] .doubles-team-label,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="5"] .doubles-team-label,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="6"] .doubles-team-label { font-size: 5.7pt !important; }
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="4"] .doubles-score-box,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="5"] .doubles-score-box,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="6"] .doubles-score-box {
+    width: 5.2mm !important; min-width: 5.2mm !important; height: 4.6mm !important; min-height: 4.6mm !important; line-height: 4.6mm !important; font-size: 5.8pt !important;
+  }
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="5"] .doubles-team-label,
+  .mytt-print-page[data-print-mode="doubles"][data-print-columns="6"] .doubles-team-label { font-size: 5.2pt !important; }
+</style>
+
 </head>
 <body class="admin-locked">
 <div id="adminLoginGate" class="admin-login-gate">
@@ -1106,7 +1788,7 @@ body:not(.admin-locked) .admin-login-gate{display:none}
 </section>
 <section class="panel hidden" id="resultsPanel">
 <div class="resulthead"><div class="status"><span class="dot"></span><div><h2>Generated Round Robin Draw</h2><div class="sub" id="generatedMeta">Group rotation schedule</div></div></div><div class="tools"><button class="btn" id="printBtn">Print</button><button class="btn" id="csvBtn">Export CSV</button><button class="btn" id="copyBtn">Copy Match Order</button></div></div>
-<section class="submit-panel" aria-label="MYTT Singles batch submission"><div class="submit-head"><div><h3>MYTT Singles · Batch Result Submission</h3><p>Scores remain as a local draft. No MYTT rating changes happen until the final confirmation.</p></div><span class="submit-state" id="submissionStatus">DRAFT · NOT SUBMITTED</span></div><div class="submit-controls"><div class="field"><label for="matchDate">Match date</label><input id="matchDate" type="date" required></div><div class="submit-progress"><b id="submitProgress">0 / 0 results ready</b><small id="submitProgressNote">Enter every match score and choose BO3 or BO5 from the selector on each match card.</small></div><button class="btn primary" id="reviewSubmitBtn" type="button">Review All Results</button></div><p class="submit-note">Mixed format is selected per match. BO3 must finish 2–0 or 2–1; BO5 must finish 3–0, 3–1 or 3–2.</p></section>
+<section class="submit-panel" aria-label="MYTT Singles batch submission"><div class="submit-head"><div><h3>MYTT Singles · Batch Result Submission</h3><p>Scores remain as a local draft. No MYTT rating changes happen until the final confirmation.</p></div><span class="submit-state" id="submissionStatus">DRAFT · NOT SUBMITTED</span></div><div class="submit-controls"><div class="field"><label for="matchDate">Match date</label><input id="matchDate" type="date" required></div><div class="submit-progress"><b id="submitProgress">0 / 0 results ready</b><small id="submitProgressNote">Enter every match score and choose BO3 or BO5 from the selector on each match card.</small></div><button class="btn hidden" type="button" id="checkBatchStatusBtn">Check batch status</button><button class="btn primary" id="reviewSubmitBtn" type="button">Review All Results</button></div><p class="submit-note">Mixed format is selected per match. BO3 must finish 2–0 or 2–1; BO5 must finish 3–0, 3–1 or 3–2.</p></section>
 <div class="sub" style="margin-top:14px">RANDOM DRAW ORDER</div><div class="draw-order" id="drawOrder"></div>
 <nav class="tabs"><button class="tab active" data-view="rounds">Round Schedule</button><button class="tab" data-view="all">All Match Order</button><button class="tab" data-view="player">Player All Round Order</button><button class="tab" data-view="standings">Standings</button></nav>
 <div id="roundsView"></div><div id="allView" class="hidden"><div class="tablewrap"><table><thead><tr><th>Round</th><th>Wave</th><th>Table</th><th>Group</th><th>Match</th><th>Format</th><th>Player 1</th><th>Score 1</th><th>Score 2</th><th>Player 2</th><th>Referee</th></tr></thead><tbody id="allBody"></tbody></table></div></div>
@@ -1420,9 +2102,7 @@ function load(){
   summary();
   updateSubmissionSummary();
   applySubmissionLock();
-  if(submissionState==='submitting'||submissionState==='unknown'){
-    submissionState='submitting';
-    updateSubmissionStatus();
+  if(submissionState==='submitting'){
     pollBatchStatus(submissionId,0);
   }
 }
@@ -2132,14 +2812,15 @@ function updateSubmissionSummary(){
  const matches=allMatches(),data=collectBatch();
  $('submitProgress').textContent=`${data.ready.length} / ${matches.length} results ready`;
  const remaining=matches.length-data.ready.length;
- const required=eventNewPlayerParticipants();
- const approvedSet=new Set(approvedNewPlayers.map(name=>String(name).toLowerCase()));
- const missingApprovals=required.filter(name=>!approvedSet.has(String(name).toLowerCase()));
- const needsInitialApproval=required.length>0&&missingApprovals.length>0;
- $('submitProgressNote').textContent=matches.length===0?'Generate a draw first.':remaining>0?`${remaining} match(es) still need a valid score or format correction.`:data.issues.length?data.issues.join(' '):needsInitialApproval?`Analyse and approve each new player individually. Approved ${required.length-missingApprovals.length}/${required.length}: ${missingApprovals.join(', ')}.`:'Every match has a valid result and all new-player ratings are approved. Ready for final review.';
+ $('submitProgressNote').textContent=matches.length===0?'Generate a draw first.':remaining>0?`${remaining} match(es) still need a valid score or format correction.`:data.issues.length?data.issues.join(' '):'Ready for final review. New-player rating analysis is optional.';
  updateSubmissionStatus();
  const locked=['submitting','unknown','accepted','partial'].includes(submissionState);
- $('reviewSubmitBtn').disabled=locked||!draw||needsInitialApproval;
+ $('reviewSubmitBtn').disabled=locked||!draw;
+ $('checkBatchStatusBtn').classList.toggle('hidden',submissionState!=='unknown'||!submissionId);
+ if(submissionState==='submitting'||submissionState==='unknown'){
+  const note=submissionState==='submitting'?'Waiting for MYTT confirmation.':'No confirmed receipt. Check this batch before submitting again.';
+  $('submitProgressNote').textContent=note+(submissionId?' Batch ID: '+submissionId:' Batch ID unavailable. Check the admin records.');
+ }
 }
 function applySubmissionLock(){
  const locked=['submitting','unknown','accepted','partial'].includes(submissionState);
@@ -2410,7 +3091,8 @@ function postBatch(matches){
  pollBatchStatus(submissionId,0);
 }
 function finishBatchResponse(payload){
- if(submissionResponseHandled||!payload||payload.submissionId!==submissionId||payload.status==='pending')return;
+ if(submissionResponseHandled||!submissionId||!payload||payload.submissionId!==submissionId||
+    !['accepted','rejected','partial','unauthorized'].includes(payload.status))return;
  submissionResponseHandled=true;
  if(payload.status==='unauthorized'){
   submissionState='rejected';submissionId='';
@@ -2437,16 +3119,23 @@ function finishBatchResponse(payload){
   $('activeImportStatus').textContent=payload.message||'Partial processing detected. Do not resubmit this draw.';
  }
 }
-async function pollBatchStatus(id,attempt){
- if(!id||submissionResponseHandled||submissionState!=='submitting')return;
- if(attempt>180){submissionState='unknown';updateSubmissionStatus();save();applySubmissionLock();$('activeImportStatus').textContent='The server has not confirmed the batch yet. Do not submit again; use the same draw and check the status before taking action.';return;}
- const callback='MYTTBatchStatus_'+String(attempt)+'_'+makeToken().replace(/[^A-Za-z0-9_$]/g,'');
+async function pollBatchStatus(id,attempt,deadline=Date.now()+60000){
+ const active=()=>submissionState==='submitting'&&!submissionResponseHandled&&submissionId===id;
+ if(!active())return;
+ if(!id||Date.now()>=deadline){
+  submissionState='unknown';save();applySubmissionLock();return;
+ }
+ const callback='MYTTBatchStatus_'+attempt+'_'+makeToken().replace(/[^A-Za-z0-9_$]/g,'');
  try{
-  const payload=await jsonp(`${SINGLES_API_URL}?action=status&id=${encodeURIComponent(id)}&callback=${encodeURIComponent(callback)}&_=${Date.now()}`,callback,12000);
-  if(payload&&payload.status&&payload.status!=='pending'){finishBatchResponse(payload);return;}
- }catch(error){/* A temporary polling failure is retried without resubmitting the POST. */}
- setTimeout(()=>pollBatchStatus(id,attempt+1),2000);
+  const payload=await jsonp(`${SINGLES_API_URL}?action=status&id=${encodeURIComponent(id)}&callback=${callback}&_=${Date.now()}`,callback,Math.min(12000,deadline-Date.now()));
+  if(active())finishBatchResponse(payload);
+ }catch(error){/* Retry a status lookup using the same batch ID. */}
+ if(active())setTimeout(()=>pollBatchStatus(id,attempt+1,deadline),2000);
 }
+$('checkBatchStatusBtn').addEventListener('click',()=>{
+ if(submissionState!=='unknown'||!submissionId)return;
+ submissionState='submitting';applySubmissionLock();pollBatchStatus(submissionId,0);
+});
 
 function isTrustedMyttAppsScriptOrigin(origin) {
   try {
@@ -2554,10 +3243,6 @@ function confirmBatchSubmit(){
   format:String(m.format||'BO3').toUpperCase(),referee:m.referee||'',
   gamePoints:completeGamePointsForPayload(m)
  }));
- const required=eventNewPlayerParticipants();
- const approvedSet=new Set(approvedNewPlayers.map(name=>String(name).toLowerCase()));
- const missing=required.filter(name=>!approvedSet.has(String(name).toLowerCase()));
- if(missing.length){toast('Analyse and approve each new player before final submission: '+missing.join(', '));return;}
  closeReview();postBatch(payload);
 }
 
@@ -2805,7 +3490,7 @@ input.addEventListener('input',()=>{eventId='';newPlayers=[];ratingTestPlayers=[
 $('matchDate').addEventListener('change',()=>{invalidateRatingAnalysis('Match date changed. Run the analysis again before submitting.');save();updateSubmissionSummary()});
 $('importActiveBtn').addEventListener('click',importActivePlayers);
 $('generateBtn').addEventListener('click',generate);$('redrawBtn').addEventListener('click',generate);$('clearBtn').addEventListener('click',()=>{if(['submitting','unknown','partial'].includes(submissionState)){toast('Do not clear a batch that may have been partly submitted.');return;}input.value='';draw=null;submissionState='draft';submissionId='';eventId='';newPlayers=[];ratingTestPlayers=[];analysisResult=null;approvalResult=null;approvedRatingEdits={};analysisResultsByPlayer={};analysedNewPlayers=[];approvedNewPlayers=[];requiredNewPlayers=[];$('matchDate').value=localDateString();$('resultsPanel').classList.add('hidden');summary();save();applySubmissionLock();input.focus();toast('Player list cleared')});
-$('printBtn').addEventListener('click',()=>window.print());$('csvBtn').addEventListener('click',csv);$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(fullText());toast('Match order copied')}catch(e){let t=el('textarea');t.value=fullText();document.body.append(t);t.select();try{document.execCommand('copy');toast('Match order copied')}catch(x){toast('Copy unavailable')}t.remove()}});
+$('printBtn').addEventListener('click',()=>window.printMYTTRounds('singles'));$('csvBtn').addEventListener('click',csv);$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(fullText());toast('Match order copied')}catch(e){let t=el('textarea');t.value=fullText();document.body.append(t);t.select();try{document.execCommand('copy');toast('Match order copied')}catch(x){toast('Copy unavailable')}t.remove()}});
 $('reviewSubmitBtn').addEventListener('click',showReview);$('confirmSubmitBtn').addEventListener('click',confirmBatchSubmit);$('cancelReviewBtn').addEventListener('click',closeReview);document.querySelectorAll('[data-close-review]').forEach(node=>node.addEventListener('click',closeReview));
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));$('playerSelect').addEventListener('change',()=>{const selected=String($('playerSelect').value||'').trim().toLowerCase().replace(/\s+/g,' ');analysisResult=analysisResultsByPlayer[selected]||null;approvalResult=null;playerView();});
 $('ratingTestToggleBtn').addEventListener('click',toggleSelectedRatingTest);$('runRatingAnalysisBtn').addEventListener('click',runInitialRatingAnalysis);
@@ -2944,7 +3629,10 @@ function shuffleTeams(a){
   for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
-const doublesPairKey=pair;
+// The Singles and Doubles code run in separate IIFEs, so Doubles must define
+// its own pairing key instead of referencing Singles' private `pair` helper.
+const normalizeDoublesPairName=value=>String(value??'').trim().toLocaleLowerCase().replace(/\s+/g,' ');
+const doublesPairKey=(a,b)=>[normalizeDoublesPairName(a),normalizeDoublesPairName(b)].sort((x,y)=>x.localeCompare(y)).join('\u0001');
 function groupDoublesMatches(teams,round,group){
   const ring=teams.slice();if(ring.length%2)ring.push(null);
   const matches=[];let localNo=1;const n=ring.length;
@@ -2985,8 +3673,23 @@ function allDoublesMatches(){
   return doublesDraw?doublesDraw.rounds.flatMap(round=>round.groups.flatMap(group=>group.matches)):[];
 }
 function generateDoublesDraw(triggerButtonId='doublesGenerateBtn'){
-  if(['submitting','unknown','accepted','partial'].includes(doublesSubmissionState)){toast('This Doubles submission is locked.');return;}
-  if(doublesTeamsError||!doublesTeamsLoaded){toast('Import the current Active Doubles Teams list first.');return;}
+  const generateButton=$('doublesGenerateBtn');
+  const redrawButton=$('doublesRedrawBtn');
+  const activeButton=triggerButtonId==='doublesRedrawBtn'?redrawButton:generateButton;
+  const activeLabel=activeButton.textContent;
+  const restoreButtons=()=>{
+    generateButton.disabled=false;
+    redrawButton.disabled=false;
+    generateButton.textContent='✦ Generate Doubles Draw';
+    redrawButton.textContent='↻ Shuffle & Redraw';
+  };
+
+  if(['submitting','unknown','accepted','partial'].includes(doublesSubmissionState)){
+    toast('This Doubles submission is locked.');return;
+  }
+  if(doublesTeamsError||!doublesTeamsLoaded){
+    toast('Import the current Active Doubles Teams list first.');return;
+  }
   const settings=doublesSettings();
   if(settings.n<3){toast('At least 3 active doubles teams are required to generate a draw.');return;}
   if(!Number.isInteger(settings.t)||settings.t<1||settings.t>32){toast('Tables per wave must be 1–32.');return;}
@@ -2995,51 +3698,85 @@ function generateDoublesDraw(triggerButtonId='doublesGenerateBtn'){
   if(doublesDraw&&allDoublesMatches().some(m=>String(m.score1).trim()!==''||String(m.score2).trim()!=='')){
     if(!window.confirm('Generating a new draw will replace the current Doubles schedule and its unsubmitted scores. Continue?'))return;
   }
-  const order=shuffleTeams(doublesTeams);
-  const schedule=buildNoRepeatTournament(order,settings.g,settings.t,settings.r,doublesPairKey,'doubles teams');
-  if(!schedule.rounds){setTeamStatus(schedule.error,'error');return;}
-  const rounds=[];let globalMatchNo=1;
-  for(let roundNo=1;roundNo<=settings.r;roundNo++){
-    const round={roundNo,groups:[],matches:[]};
-    for(const group of schedule.rounds[roundNo-1]){
-      group.matches=groupDoublesMatches(group.players,roundNo,group.groupNo);
-      assignDoublesReferees(group.matches,group.players);
-      for(const match of group.matches){
-        Object.assign(match,{matchNo:globalMatchNo++,roundNo,wave:group.wave,table:group.table,groupNo:group.groupNo});
-        round.matches.push(match);
-      }
-      round.groups.push(group);
+
+  // Do not disable either button until schedule construction has succeeded.
+  let order, schedule;
+  try{
+    order=shuffleTeams(doublesTeams);
+
+    // Exact no-repeat construction for the common 9-team / 3-group /
+    // 3-table / 4-round setup. The four parallel classes are rows,
+    // columns and the two diagonal classes of a 3x3 affine plane.
+    if(order.length===9&&settings.g===3&&settings.t===3&&settings.r===4){
+      const points=order.map((team,index)=>({team,x:index%3,y:Math.floor(index/3)}));
+      const classes=[
+        p=>p.x,
+        p=>p.y,
+        p=>(p.y-p.x+3)%3,
+        p=>(p.y+p.x)%3
+      ];
+      const plannedRounds=classes.map(classKey=>{
+        const groups=[];
+        for(let line=0;line<3;line++){
+          const players=points.filter(p=>classKey(p)===line).map(p=>p.team);
+          if(players.length!==3)throw new Error('Could not construct a balanced 9-team round.');
+          groups.push({groupNo:line+1,table:line+1,wave:1,players});
+        }
+        return groups;
+      });
+      schedule={rounds:plannedRounds,error:''};
+    }else{
+      schedule=buildNoRepeatTournament(order,settings.g,settings.t,settings.r,doublesPairKey,'doubles teams');
     }
-    rounds.push(round);
-  }
-  const generatedMatches=rounds.flatMap(round=>round.matches);
-  const repeatedPairs=findRepeatedPairings(generatedMatches,doublesPairKey);
-  if(repeatedPairs.length){
-    console.error('MYTT Doubles Smart Draw rejected a generated schedule containing repeated opponents:',repeatedPairs);
-    setTeamStatus('Draw validation failed: repeated opponents were detected. No draw was generated. Please try again.','error');
+  }catch(error){
+    console.error('MYTT Doubles schedule construction failed:',error);
+    setTeamStatus('The draw could not be constructed. Please check the settings and try again.','error');
+    toast('Doubles draw could not be constructed.');
     return;
   }
-  doublesDraw={order,s:settings,rounds};
-  doublesSubmissionState='draft';doublesSubmissionQueue=[];doublesQueueIndex=0;doublesCurrentSubmissionId='';doublesAcceptedCount=0;doublesSubmissionMessage='';
-  $('doublesMatchDate').value=$('doublesMatchDate').value||doublesToday();
-  saveDoublesState();
 
-  const generateButton=$('doublesGenerateBtn');
-  const redrawButton=$('doublesRedrawBtn');
-  generateButton.disabled=true;
-  redrawButton.disabled=true;
-  const activeButton=triggerButtonId==='doublesRedrawBtn'?redrawButton:generateButton;
-  const originalActiveLabel=activeButton.textContent;
-  activeButton.textContent='🎲 Drawing...';
-
-  const restoreDrawButtons=()=>{
-    generateButton.disabled=false;
-    redrawButton.disabled=false;
-    generateButton.textContent='✦ Generate Doubles Draw';
-    redrawButton.textContent='↻ Shuffle & Redraw';
-  };
+  if(!schedule.rounds){
+    setTeamStatus(schedule.error,'error');
+    toast(schedule.error);
+    return;
+  }
 
   try{
+    const rounds=[];let globalMatchNo=1;
+    for(let roundNo=1;roundNo<=settings.r;roundNo++){
+      const round={roundNo,groups:[],matches:[]};
+      for(const group of schedule.rounds[roundNo-1]){
+        group.matches=groupDoublesMatches(group.players,roundNo,group.groupNo);
+        assignDoublesReferees(group.matches,group.players);
+        for(const match of group.matches){
+          Object.assign(match,{matchNo:globalMatchNo++,roundNo,wave:group.wave,table:group.table,groupNo:group.groupNo});
+          round.matches.push(match);
+        }
+        round.groups.push(group);
+      }
+      rounds.push(round);
+    }
+
+    const generatedMatches=rounds.flatMap(round=>round.matches);
+    const repeatedPairs=findRepeatedPairings(generatedMatches,doublesPairKey);
+    if(repeatedPairs.length){
+      console.error('MYTT Doubles draw rejected repeated opponents:',repeatedPairs);
+      setTeamStatus('Draw validation failed: repeated opponents were detected. No draw was generated.','error');
+      toast('Repeated opponents detected. No draw was generated.');
+      return;
+    }
+
+    // Only now lock the buttons; every earlier return leaves them clickable.
+    generateButton.disabled=true;
+    redrawButton.disabled=true;
+    activeButton.textContent='🎲 Drawing…';
+    setTeamStatus(`Draw prepared: ${generatedMatches.length} matches. Starting animation…`,'ready');
+
+    doublesDraw={order,s:settings,rounds};
+    doublesSubmissionState='draft';doublesSubmissionQueue=[];doublesQueueIndex=0;doublesCurrentSubmissionId='';doublesAcceptedCount=0;doublesSubmissionMessage='';
+    $('doublesMatchDate').value=$('doublesMatchDate').value||doublesToday();
+    saveDoublesState();
+
     if(typeof window.playMYTTDrawAnimation!=='function'){
       throw new Error('The shared MYTT draw animation is unavailable.');
     }
@@ -3048,17 +3785,19 @@ function generateDoublesDraw(triggerButtonId='doublesGenerateBtn'){
         $('doublesResultsPanel').classList.remove('hidden');
         renderDoublesDraw();
         $('doublesResultsPanel').scrollIntoView({behavior:'smooth',block:'start'});
+        setTeamStatus(`Doubles draw generated successfully: ${generatedMatches.length} matches.`,'ready');
       }catch(error){
         console.error('MYTT Doubles draw results could not be rendered:',error);
         setTeamStatus('The draw was generated, but the results could not be displayed. Refresh the page and try again.','error');
       }finally{
-        restoreDrawButtons();
+        restoreButtons();
       }
     },{type:'doubles'});
   }catch(error){
-    console.error('MYTT Doubles draw animation failed to start:',error);
-    restoreDrawButtons();
-    setTeamStatus('The draw animation could not start. Refresh the page and try again.','error');
+    console.error('MYTT Doubles draw failed:',error);
+    restoreButtons();
+    setTeamStatus('The draw could not start. Please refresh the page and try again.','error');
+    toast('Doubles draw failed to start.');
   }
 }
 function el(tag,cls,text){
@@ -3455,12 +4194,7 @@ $('doublesConfirmSubmitBtn').addEventListener('click',startDoublesSubmission);
 $('doublesMatchDate').addEventListener('change',()=>{saveDoublesState();updateDoublesSubmissionSummary();});
 document.querySelectorAll('[data-close-doubles-review]').forEach(node=>node.addEventListener('click',closeDoublesReview));
 document.querySelectorAll('.doubles-tab').forEach(button=>button.addEventListener('click',()=>doublesView(button.dataset.doublesView)));
-$('doublesPrintBtn').addEventListener('click',()=>{
-  const cleanup=()=>document.body.classList.remove('printing-doubles');
-  document.body.classList.add('printing-doubles');
-  window.addEventListener('afterprint',cleanup,{once:true});
-  window.print();
-});
+$('doublesPrintBtn').addEventListener('click',()=>window.printMYTTRounds('doubles'));
 $('doublesCsvBtn').addEventListener('click',exportDoublesCsv);
 $('doublesCopyBtn').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(doublesFullText());toast('Doubles match order copied');}
@@ -3469,6 +4203,531 @@ $('doublesCopyBtn').addEventListener('click',async()=>{
 ['doublesTableCount','doublesGroupSize','doublesRoundCount'].forEach(id=>$(id).addEventListener('change',saveDoublesState));
 loadDoublesState();
 renderTeams();
+})();
+</script>
+
+
+
+<style id="mytt-print-full-sheet-layout-v5">
+/* MYTT print v5: identical measuring/print layout, compact match rows, full-sheet use. */
+body.printing-singles #myttPrintRoot .roundsection {
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  height:194mm !important;
+  min-height:194mm !important;
+  max-height:194mm !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+body.printing-singles #myttPrintRoot .roundtitle { flex:0 0 auto !important; }
+body.printing-singles #myttPrintRoot .groups {
+  display:grid !important;
+  flex:1 1 auto !important;
+  height:auto !important;
+  grid-template-rows:repeat(var(--mytt-print-rows, 1), minmax(0,1fr)) !important;
+  grid-auto-rows:minmax(0,1fr) !important;
+  align-content:stretch !important;
+  align-items:stretch !important;
+}
+body.printing-singles #myttPrintRoot .groupcard {
+  display:flex !important;
+  flex-direction:column !important;
+  height:100% !important;
+  min-height:0 !important;
+  overflow:visible !important;
+}
+body.printing-singles #myttPrintRoot .grouphead { flex:0 0 auto !important; }
+body.printing-singles #myttPrintRoot .chips { flex:0 0 auto !important; }
+body.printing-singles #myttPrintRoot .matchlist {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:.25mm !important;
+  min-height:0 !important;
+  padding:.35mm .8mm .6mm !important;
+}
+body.printing-singles #myttPrintRoot .match {
+  display:grid !important;
+  grid-template-rows:auto auto !important;
+  row-gap:.25mm !important;
+  flex:1 1 0 !important;
+  min-height:0 !important;
+  align-content:center !important;
+  margin:0 !important;
+  padding:.45mm .8mm !important;
+}
+body.printing-singles #myttPrintRoot .match-meta {
+  grid-column:1 / 4 !important;
+  grid-row:1 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:.8mm !important;
+  min-width:0 !important;
+  max-width:none !important;
+}
+body.printing-singles #myttPrintRoot .match-meta .no {
+  font-size:5.1pt !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+}
+body.printing-singles #myttPrintRoot .match-meta .format-select {
+  width:auto !important;
+  min-width:10mm !important;
+  max-width:22mm !important;
+  height:3.5mm !important;
+  min-height:0 !important;
+  max-height:3.5mm !important;
+  padding:0 .3mm !important;
+  border:0 !important;
+  font-size:5pt !important;
+  line-height:1 !important;
+}
+body.printing-singles #myttPrintRoot .referee-cell {
+  grid-column:4 / -1 !important;
+  grid-row:1 !important;
+  justify-self:end !important;
+  align-self:center !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  font-size:4.7pt !important;
+  line-height:1 !important;
+  text-align:right !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  overflow-wrap:anywhere !important;
+  text-overflow:clip !important;
+}
+body.printing-singles #myttPrintRoot .referee-cell strong {
+  font-size:inherit !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+body.printing-singles #myttPrintRoot .player {
+  font-size:5.8pt !important;
+  line-height:1.02 !important;
+}
+body.printing-singles #myttPrintRoot .score-box {
+  width:6mm !important;
+  min-width:6mm !important;
+  height:4.2mm !important;
+  min-height:4.2mm !important;
+  line-height:4.2mm !important;
+  font-size:6pt !important;
+}
+body.printing-singles #myttPrintRoot .match {
+  grid-template-columns:minmax(0,1fr) 6mm 2mm 6mm minmax(0,1fr) !important;
+  column-gap:.6mm !important;
+}
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="3"] .player { font-size:5.3pt !important; }
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="3"] .match {
+  grid-template-columns:minmax(0,1fr) 5.8mm 1.8mm 5.8mm minmax(0,1fr) !important;
+}
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="3"] .score-box {
+  width:5.8mm !important; min-width:5.8mm !important;
+}
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="4"] .player { font-size:4.9pt !important; }
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="4"] .match {
+  grid-template-columns:minmax(0,1fr) 5.2mm 1.7mm 5.2mm minmax(0,1fr) !important;
+}
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="4"] .score-box {
+  width:5.2mm !important; min-width:5.2mm !important;
+}
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="5"] .player,
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="6"] .player { font-size:4.5pt !important; }
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="5"] .match,
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="6"] .match {
+  grid-template-columns:minmax(0,1fr) 4.8mm 1.5mm 4.8mm minmax(0,1fr) !important;
+  column-gap:.35mm !important;
+}
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="5"] .score-box,
+body.printing-singles #myttPrintRoot .mytt-print-page[data-print-columns="6"] .score-box {
+  width:4.8mm !important; min-width:4.8mm !important;
+}
+
+/* Doubles uses the same page height and stretch logic. Referees are moved
+   into each match heading in the print-only clone by the print script. */
+body.printing-doubles #myttPrintRoot .doubles-round-section {
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  height:194mm !important;
+  min-height:194mm !important;
+  max-height:194mm !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-round-title { flex:0 0 auto !important; }
+body.printing-doubles #myttPrintRoot .doubles-groups {
+  display:grid !important;
+  flex:1 1 auto !important;
+  height:auto !important;
+  grid-template-rows:repeat(var(--mytt-print-rows, 1), minmax(0,1fr)) !important;
+  grid-auto-rows:minmax(0,1fr) !important;
+  align-content:stretch !important;
+  align-items:stretch !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-group-card {
+  display:flex !important;
+  flex-direction:column !important;
+  height:100% !important;
+  min-height:0 !important;
+  overflow:visible !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-group-head,
+body.printing-doubles #myttPrintRoot .doubles-group-teams { flex:0 0 auto !important; }
+body.printing-doubles #myttPrintRoot .doubles-match-list {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:.25mm !important;
+  min-height:0 !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-match-card {
+  display:flex !important;
+  flex:1 1 0 !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:.45mm .6mm !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-match-head {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:1mm !important;
+  margin:0 0 .4mm !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-match-number { font-size:5.1pt !important; line-height:1 !important; }
+body.printing-doubles #myttPrintRoot .doubles-format-select {
+  min-width:10mm !important;
+  max-width:18mm !important;
+  height:3.5mm !important;
+  min-height:0 !important;
+  padding:0 .3mm !important;
+  font-size:5pt !important;
+  line-height:1 !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-scoreline {
+  grid-template-columns:minmax(0,1fr) 6mm 2mm 6mm minmax(0,1fr) !important;
+  grid-template-rows:auto !important;
+  gap:.6mm !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-team-label,
+body.printing-doubles #myttPrintRoot .doubles-team-label .doubles-player-name {
+  font-size:5.6pt !important;
+  line-height:1.02 !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-score-box {
+  width:6mm !important;
+  min-width:6mm !important;
+  height:4.2mm !important;
+  min-height:4.2mm !important;
+  line-height:4.2mm !important;
+  font-size:6pt !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-referee {
+  display:inline-block !important;
+  min-width:0 !important;
+  max-width:42% !important;
+  margin:0 0 0 auto !important;
+  padding:0 !important;
+  border:0 !important;
+  font-size:4.7pt !important;
+  line-height:1 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  text-align:right !important;
+}
+body.printing-doubles #myttPrintRoot .doubles-referee strong { font-size:inherit !important; }
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="3"] .doubles-team-label,
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="3"] .doubles-team-label .doubles-player-name { font-size:5.2pt !important; }
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="4"] .doubles-team-label,
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="4"] .doubles-team-label .doubles-player-name { font-size:4.8pt !important; }
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="5"] .doubles-team-label,
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="5"] .doubles-team-label .doubles-player-name,
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="6"] .doubles-team-label,
+body.printing-doubles #myttPrintRoot .mytt-print-page[data-print-columns="6"] .doubles-team-label .doubles-player-name { font-size:4.4pt !important; }
+</style>
+
+<style id="mytt-print-black-and-white-v1">
+/* MYTT print output: pure black text/lines on white paper for both Singles and Doubles.
+   This targets only the print clone; the live Smart Draw screen keeps its original colors. */
+body.printing-singles #myttPrintRoot,
+body.printing-doubles #myttPrintRoot {
+  background-color: #fff !important;
+  color: #000 !important;
+  -webkit-print-color-adjust: economy !important;
+  print-color-adjust: economy !important;
+}
+body.printing-singles #myttPrintRoot *,
+body.printing-doubles #myttPrintRoot *,
+body.printing-singles #myttPrintRoot *::before,
+body.printing-singles #myttPrintRoot *::after,
+body.printing-doubles #myttPrintRoot *::before,
+body.printing-doubles #myttPrintRoot *::after {
+  color: #000 !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  border-color: #000 !important;
+  outline-color: #000 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body.printing-singles #myttPrintRoot input,
+body.printing-singles #myttPrintRoot select,
+body.printing-doubles #myttPrintRoot input,
+body.printing-doubles #myttPrintRoot select {
+  color: #000 !important;
+  background: #fff !important;
+  border-color: #000 !important;
+}
+</style>
+
+<script id="mytt-dynamic-round-fit-print-script-v2">
+(function () {
+  'use strict';
+
+  function copyLiveFormValues(source, clone) {
+    const sourceFields = source.querySelectorAll('input, select, textarea');
+    const cloneFields = clone.querySelectorAll('input, select, textarea');
+    sourceFields.forEach(function (field, index) {
+      const target = cloneFields[index];
+      if (!target) return;
+      if (field.tagName === 'SELECT') {
+        target.value = field.value;
+        Array.from(target.options).forEach(function (option) {
+          option.selected = option.value === field.value;
+        });
+      } else if (field.type === 'checkbox' || field.type === 'radio') {
+        target.checked = field.checked;
+        if (field.checked) target.setAttribute('checked', 'checked');
+        else target.removeAttribute('checked');
+      } else {
+        target.value = field.value;
+        target.setAttribute('value', field.value);
+      }
+    });
+  }
+
+  function choosePrintColumns(groupCount) {
+    if (groupCount <= 1) return 1;
+
+    const maxColumns = Math.max(1, Math.min(6, groupCount));
+    const preferred = Math.max(1, Math.min(
+      maxColumns,
+      Math.round(Math.sqrt(groupCount * 1.4))
+    ));
+
+    // Prefer a balanced grid with no mostly-empty final row when a practical
+    // exact divisor exists. This makes 8 groups 4×2 and 16 groups 4×4,
+    // instead of leaving large blank areas at the bottom/right of the sheet.
+    const exact = [];
+    for (let columns = 2; columns <= maxColumns; columns++) {
+      const rows = Math.ceil(groupCount / columns);
+      if (groupCount % columns === 0 && rows <= 6) exact.push(columns);
+    }
+
+    if (exact.length) {
+      exact.sort(function (a, b) {
+        const distance = Math.abs(a - preferred) - Math.abs(b - preferred);
+        return distance || b - a;
+      });
+      return exact[0];
+    }
+
+    return preferred;
+  }
+
+  function getPrintSources(mode) {
+    if (mode === 'doubles') {
+      return Array.from(document.querySelectorAll('#doublesRoundsView > .doubles-round-section'));
+    }
+    return Array.from(document.querySelectorAll('#roundsView > .roundsection'));
+  }
+
+  function fitPrintPages() {
+    const root = document.getElementById('myttPrintRoot');
+    if (!root || !root.children.length) return;
+
+    root.querySelectorAll('.mytt-print-page').forEach(function (page) {
+      const inner = page.querySelector('.mytt-print-page-inner');
+      if (!inner) return;
+
+      inner.style.transform = 'none';
+      inner.style.left = '0px';
+
+      const mode = page.dataset.printMode === 'doubles' ? 'doubles' : 'singles';
+      const groupSelector = mode === 'doubles' ? '.doubles-groups' : '.groups';
+      const groups = inner.querySelector(groupSelector);
+      if (groups) {
+        const groupCount = groups.children.length || 1;
+        const columns = Math.max(1, Number(page.dataset.printColumns) || choosePrintColumns(groupCount));
+        const rows = Math.max(1, Math.ceil(groupCount / columns));
+        page.dataset.printRows = String(rows);
+        groups.style.setProperty('--mytt-print-columns', String(columns));
+        groups.style.setProperty('--mytt-print-rows', String(rows));
+      }
+
+      // Force a layout pass after the print-only clone has its final grid.
+      void inner.offsetHeight;
+
+      const mmToPx = function (mm) { return mm * 96 / 25.4; };
+      const pageWidth = page.clientWidth || mmToPx(283);
+      const pageHeight = page.clientHeight || mmToPx(194);
+      const naturalWidth = Math.max(
+        inner.offsetWidth || 0,
+        inner.scrollWidth || 0,
+        inner.getBoundingClientRect().width || 0,
+        1
+      );
+      const naturalHeight = Math.max(
+        inner.offsetHeight || 0,
+        inner.scrollHeight || 0,
+        inner.getBoundingClientRect().height || 0,
+        1
+      );
+
+      // A group card can have overflowing match rows even when its outer
+      // round box is fixed to the page height. Include that overflow in fit.
+      const cardSelector = mode === 'doubles' ? '.doubles-group-card' : '.groupcard';
+      const cards = groups ? Array.from(groups.querySelectorAll(cardSelector)) : [];
+      let maxCardOverflow = 0;
+      cards.forEach(function (card) {
+        const overflow = Math.max(0, card.scrollHeight - card.clientHeight);
+        if (overflow > maxCardOverflow) maxCardOverflow = overflow;
+      });
+      const rows = Math.max(1, Number(page.dataset.printRows) || 1);
+      const measuredHeight = naturalHeight + maxCardOverflow * rows;
+
+      const safeWidth = Math.max(1, pageWidth - 4);
+      const safeHeight = Math.max(1, pageHeight - 6);
+      const scale = Math.min(1, safeWidth / naturalWidth, safeHeight / measuredHeight);
+      const fittedWidth = naturalWidth * scale;
+      const offsetX = Math.max(0, (pageWidth - fittedWidth) / 2);
+
+      page.style.setProperty('--mytt-print-scale', String(scale));
+      inner.style.left = offsetX.toFixed(2) + 'px';
+      inner.style.transform = 'scale(' + scale + ')';
+      page.dataset.printScale = scale.toFixed(3);
+      page.dataset.printNaturalHeight = Math.round(measuredHeight);
+      page.dataset.printNaturalWidth = Math.round(naturalWidth);
+      page.dataset.printOverflow = Math.round(maxCardOverflow);
+    });
+  }
+
+  function printRounds(mode) {
+    const sources = getPrintSources(mode);
+    if (!sources.length) {
+      if (typeof window.showMYTTToast === 'function') {
+        window.showMYTTToast('Generate a draw before printing.');
+      } else {
+        window.alert('Generate a draw before printing.');
+      }
+      return;
+    }
+
+    let root = document.getElementById('myttPrintRoot');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'myttPrintRoot';
+      document.body.appendChild(root);
+    }
+    root.replaceChildren();
+
+    sources.forEach(function (source, index) {
+      const page = document.createElement('section');
+      page.className = 'mytt-print-page';
+      page.dataset.printRound = String(index + 1);
+      page.dataset.printMode = mode;
+
+      const clone = source.cloneNode(true);
+      copyLiveFormValues(source, clone);
+
+      // Keep doubles referee labels on the match heading line in the print
+      // clone only. The live result-entry layout is not changed.
+      if (mode === 'doubles') {
+        clone.querySelectorAll('.doubles-match-card').forEach(function (card) {
+          const scoreline = card.querySelector('.doubles-scoreline');
+          const referee = scoreline && scoreline.querySelector('.doubles-referee');
+          const head = card.querySelector('.doubles-match-head');
+          if (referee && head) head.appendChild(referee);
+        });
+      }
+
+      const groupSelector = mode === 'doubles' ? '.doubles-groups' : '.groups';
+      const groups = clone.querySelector(groupSelector);
+      const groupCount = groups ? groups.children.length : 1;
+      const columns = choosePrintColumns(groupCount);
+      const rows = Math.max(1, Math.ceil(groupCount / columns));
+      page.dataset.printColumns = String(columns);
+      page.dataset.printRows = String(rows);
+      if (groups) {
+        groups.style.setProperty('--mytt-print-columns', String(columns));
+        groups.style.setProperty('--mytt-print-rows', String(rows));
+      }
+
+      const inner = document.createElement('div');
+      inner.className = 'mytt-print-page-inner';
+      inner.appendChild(clone);
+      page.appendChild(inner);
+      root.appendChild(page);
+    });
+
+    document.body.classList.remove('printing-singles', 'printing-doubles', 'mytt-print-measuring');
+    document.body.classList.add(mode === 'doubles' ? 'printing-doubles' : 'printing-singles');
+
+    let cleaned = false;
+    function cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      document.body.classList.remove('printing-singles', 'printing-doubles', 'mytt-print-measuring');
+      root.replaceChildren();
+      window.removeEventListener('afterprint', cleanup);
+      window.removeEventListener('beforeprint', fitPrintPages);
+    }
+
+    // Measure while the print layout is already active. The measuring class
+    // moves the print root off-screen without hiding it from layout, so every
+    // group and match contributes to the natural round height.
+    document.body.classList.add('mytt-print-measuring');
+    fitPrintPages();
+    document.body.classList.remove('mytt-print-measuring');
+
+    // Recheck immediately before printing in browsers that alter print metrics.
+    window.addEventListener('beforeprint', fitPrintPages);
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.print();
+
+    // Fallback cleanup for browsers that dismiss the native print sheet
+    // without reliably dispatching afterprint.
+    if (window.matchMedia) {
+      const media = window.matchMedia('print');
+      const onMediaChange = function (event) {
+        if (!event.matches) {
+          cleanup();
+          if (media.removeEventListener) media.removeEventListener('change', onMediaChange);
+          else if (media.removeListener) media.removeListener(onMediaChange);
+        } else {
+          fitPrintPages();
+        }
+      };
+      if (media.addEventListener) media.addEventListener('change', onMediaChange);
+      else if (media.addListener) media.addListener(onMediaChange);
+    }
+  }
+
+  window.printMYTTRounds = printRounds;
+  window.MYTTFitPrintRounds = fitPrintPages;
 })();
 </script>
 
