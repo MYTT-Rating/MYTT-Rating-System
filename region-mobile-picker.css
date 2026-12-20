@@ -113,3 +113,49 @@ html body :is(#singles,#doubles) .leaderboard-region-toolbar.is-hidden{
 html body :is(#singles,#doubles) .leaderboard-region-toolbar.is-hidden{
   display:none !important;
 }
+
+
+/* MYTT region picker — compact control and option heights */
+@media(max-width:600px){
+  html body :is(#singles,#doubles) .region-mobile-picker .region-mobile-picker-toggle{
+    height:54px !important;
+    min-height:54px !important;
+    max-height:54px !important;
+    padding:0 14px !important;
+    line-height:1.15 !important;
+    box-sizing:border-box !important;
+  }
+
+  html body :is(#singles,#doubles) .region-mobile-picker .region-mobile-picker-panel{
+    gap:6px !important;
+    padding:8px !important;
+    max-height:min(42dvh,300px) !important;
+    box-sizing:border-box !important;
+    align-content:start !important;
+    grid-auto-rows:minmax(42px,auto) !important;
+  }
+
+  html body :is(#singles,#doubles) .region-mobile-picker .region-mobile-picker-option{
+    height:44px !important;
+    min-height:44px !important;
+    max-height:44px !important;
+    padding:5px 7px !important;
+    margin:0 !important;
+    line-height:1.1 !important;
+    font-size:12px !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+
+  html body :is(#singles,#doubles) .region-mobile-picker.is-club-picker .region-mobile-picker-option{
+    height:42px !important;
+    min-height:42px !important;
+    max-height:42px !important;
+    justify-content:flex-start !important;
+    padding-left:12px !important;
+  }
+}
